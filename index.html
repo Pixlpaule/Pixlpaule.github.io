@@ -14,7 +14,14 @@
 
         body {
             margin: 0;
-            background-color: #343923;
+            padding: 0 20px;
+            background-color: darkslategray;
+            background-image:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url("bilder/mara.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             color: #d6c7a1;
             font-family: Arial, sans-serif;
             overflow-x: hidden;
@@ -23,8 +30,7 @@
         /* Kopfbereich */
 
         header {
-            height: 100px;
-            background-color: #343923;
+            height: 170px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -32,17 +38,17 @@
         }
 
         header img {
-            height: 85px;
-            width: auto;
-            max-width: 230px;
+            width: 380px;
+            height: auto;
+            max-width: 60%;
             object-fit: contain;
         }
 
-        /* Menü-Schaltfläche */
+        /* 3x3-Menü */
 
         .menue-button {
             position: absolute;
-            right: 25px;
+            right: 15px;
             top: 50%;
             transform: translateY(-50%);
             background: none;
@@ -57,7 +63,7 @@
         .menue-button span {
             width: 10px;
             height: 10px;
-            background-color: #d6c7a1;
+            background-color: #1E281E;
             border-radius: 2px;
         }
 
@@ -69,7 +75,7 @@
             left: 0;
             width: min(80%, 450px);
             height: 100%;
-            background-color: #343923;
+            background-color: #1E281E;
             z-index: 1000;
             transform: translateX(-100%);
             transition: transform 0.35s ease;
@@ -83,14 +89,12 @@
 
         .menue-kopf {
             height: 140px;
-            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .menue-kopf img {
-            display: block;
             width: 230px;
             height: 115px;
             max-width: 90%;
@@ -123,6 +127,19 @@
             display: block;
         }
 
+        /* Hauptinhalt */
+
+        main {
+            max-width: 900px;
+            margin: 20px auto 35px;
+        }
+
+        .inhalt {
+            background-color: rgba(30, 40, 30, 0.82);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
         /* Diashow */
 
         .diashow {
@@ -131,6 +148,7 @@
             height: clamp(250px, 42vw, 520px);
             overflow: hidden;
             background-color: #25291c;
+            border-radius: 4px;
         }
 
         .diashow img {
@@ -158,46 +176,61 @@
         /* Willkommenstext */
 
         .willkommen {
-            max-width: 850px;
-            margin: 35px auto;
-            padding: 0 20px;
+            margin-top: 30px;
             color: #d6c7a1;
-            font-size: 17px;
+            font-size: 18px;
             line-height: 1.6;
+            text-shadow: 2px 2px 4px black;
         }
 
         .willkommen h2 {
+            color: rgb(80, 130, 40);
             font-size: 26px;
             font-weight: normal;
-            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 4px black;
+            margin: 0 0 18px;
         }
 
         .willkommen p {
-            margin: 0 0 12px 0;
+            margin: 0 0 14px;
         }
 
         /* Footer */
 
         footer {
             text-align: center;
-            padding: 25px 10px;
+            padding: 20px 10px;
         }
 
         footer a {
             color: #d6c7a1;
             text-decoration: none;
             margin: 0 8px;
+            text-shadow: 2px 2px 4px black;
         }
 
         /* Smartphone */
 
         @media (max-width: 600px) {
+            body {
+                padding: 0 10px;
+                background-size: auto 100vh;
+                background-position: 75% center;
+                background-attachment: fixed;
+            }
+
             header {
-                height: 90px;
+                height: 110px;
+            }
+
+            header img {
+                width: 260px;
+                height: auto;
+                max-width: 75%;
             }
 
             .menue-button {
-                right: 12px;
+                right: 2px;
             }
 
             .seitenmenue {
@@ -209,6 +242,14 @@
                 padding: 14px 8px;
             }
 
+            main {
+                margin-top: 15px;
+            }
+
+            .inhalt {
+                padding: 15px;
+            }
+
             .diashow {
                 height: 55vw;
                 min-height: 220px;
@@ -216,12 +257,12 @@
             }
 
             .willkommen {
-                font-size: 16px;
-                margin: 25px auto;
+                font-size: 17px;
+                margin-top: 22px;
             }
 
             .willkommen h2 {
-                font-size: 21px;
+                font-size: 23px;
             }
         }
     </style>
@@ -272,35 +313,35 @@
 
     <main>
 
-        <!-- Diashow -->
+        <div class="inhalt">
 
-        <div class="diashow">
+            <div class="diashow">
 
-            <img src="bilder/reh_startseite_web.webp"
-                 alt="Reh in der Natur">
+                <img src="bilder/reh_startseite_web.webp"
+                     alt="Reh in der Natur">
 
-            <img src="bilder/DSC_3886_web.jpg"
-                 alt="Naturaufnahme">
+                <img src="bilder/DSC_3886_web.jpg"
+                     alt="Naturaufnahme">
+
+            </div>
+
+            <section class="willkommen">
+
+                <h2>Willkommen bei Pixlpaule – Nature Photography</h2>
+
+                <p>Schön, dass du den Weg auf meine Website gefunden hast!</p>
+
+                <p>Die Natur steckt voller kleiner Wunder. Man muss sich nur die Zeit nehmen, genau hinzuschauen. Ob ein Fuchs, ein Vogel oder die winzigen Details der Natur – es sind oft die unscheinbaren Augenblicke.</p>
+
+                <p>Die Naturfotografie bedeutet für mich, draußen unterwegs zu sein, zu beobachten und besondere Momente mit der Kamera festzuhalten.</p>
+
+                <p>Mit meinen Bildern möchte ich dich einladen, die Schönheit und Vielfalt unserer Natur aus meiner Perspektive zu entdecken.</p>
+
+                <p><strong>Viel Freude beim Anschauen und Entdecken!</strong></p>
+
+            </section>
 
         </div>
-
-        <!-- Separater Willkommenstext unter der Diashow -->
-
-        <section class="willkommen">
-
-            <h2>Willkommen bei Pixlpaule – Nature Photography</h2>
-
-            <p>Schön, dass du den Weg auf meine Website gefunden hast!</p>
-
-            <p>Die Natur steckt voller kleiner Wunder. Man muss sich nur die Zeit nehmen, genau hinzuschauen. Ob ein Fuchs, ein Vogel oder die winzigen Details der Natur – es sind oft die unscheinbaren Augenblicke.</p>
-
-            <p>Die Naturfotografie bedeutet für mich, draußen unterwegs zu sein, zu beobachten und besondere Momente mit der Kamera festzuhalten.</p>
-
-            <p>Mit meinen Bildern möchte ich dich einladen, die Schönheit und Vielfalt unserer Natur aus meiner Perspektive zu entdecken.</p>
-
-            <p><strong>Viel Freude beim Anschauen und Entdecken!</strong></p>
-
-        </section>
 
     </main>
 
