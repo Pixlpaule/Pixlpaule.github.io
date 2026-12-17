@@ -1,182 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Meine erste Website</title>
+    <title>Pixelpaule – Naturfotografie</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-    background-color: darkslategray;
-    background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("bilder/mara.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: #d6c7a1;
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
+            margin: 0;
+            background-color: #343923;
+            color: #d6c7a1;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
 
-h1, h2, h3, h4 {
-    color: rgb(80, 130, 40);
-    text-shadow: 2px 2px 4px black;
-}
+        /* Kopfbereich */
 
-p {
-    color: #d6c7a1;
-    text-shadow: 2px 2px 4px black;
-}
+        header {
+            height: 100px;
+            background-color: #343923;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
 
-a {
-    color: #d6c7a1;
-    text-shadow: 2px 2px 4px black;
-}
+        header h1 {
+            color: #d6c7a1;
+            font-size: 32px;
+            margin: 0;
+            text-shadow: 2px 2px 4px black;
+        }
+        
+        header img {
+            height: 85px;
+            width: auto;
+            max-width: 230px;
+            object-fit: contain;
+        }
+        /* Menü-Schaltfläche */
 
-button {
-    font-size: 18px;
-    padding: 10px;
-    margin: 5px;
-    background-color: #d6c7a1;
-    color: #000;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
+        .menue-button {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 10px);
+            gap: 4px;
+        }
 
-@media (max-width: 600px) {
-    body {
-        font-size: 17px;
-        margin: 0;
-        padding: 15px;
-        background-size: auto 100vh;
-        background-position: 75% center;
-        background-attachment: fixed;
-        overflow-x: hidden;
-    }
+        .menue-button span {
+            width: 10px;
+            height: 10px;
+            background-color: #d6c7a1;
+            border-radius: 2px;
+        }
 
-    h2 {
-        font-size: 24px;
-        color: rgb(80, 130, 40);
-        text-shadow: 2px 2px 4px black;
-    }
+        /* Seitliches Menü */
 
-    p {
-        font-size: 17px;
-        line-height: 1.5;
-        text-shadow: 2px 2px 4px black;
-    }
+        .seitenmenue {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: min(80%, 450px);
+            height: 100%;
+            background-color: #343923;
+            z-index: 1000;
+            transform: translateX(-100%);
+            transition: transform 0.35s ease;
+            overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.4);
+        }
 
-    a {
-        display: inline-block;
-    }
+        .seitenmenue.offen {
+            transform: translateX(0);
+        }
 
-    button {
-        font-size: 16px;
-        padding: 8px 12px;
-        margin: 4px 2px;
-    }
+        .menue-kopf {
+            height: 140px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-}
+        .menue-kopf img {
+            display: block;
+            width: 230px;
+            height: 115px;
+            max-width: 90%;
+            object-fit: contain;
+        }
 
-h5 {
-    color: rgb(80, 130, 40);
-}
+        .seitenmenue a {
+            display: block;
+            padding: 15px 10px;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            font-size: 19px;
+            border-bottom: 1px solid rgba(214,199,161,0.25);
+        }
 
-.inhalt {
-    background-color: rgba(30, 40, 30, 0.82);
-    padding: 25px;
-    margin-top: 25px;
-    border-radius: 8px;
-}
+        .seitenmenue a:hover {
+            background-color: rgba(214,199,161,0.15);
+        }
 
+        .menue-hintergrund {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 999;
+            display: none;
+        }
+
+        .menue-hintergrund.offen {
+            display: block;
+        }
+
+        /* Diashow */
+
+        .diashow {
+            position: relative;
+            width: 100%;
+            height: clamp(250px, 42vw, 520px);
+            overflow: hidden;
+            background-color: #25291c;
+        }
+
+        .diashow img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            animation: bildwechsel 12s infinite;
+        }
+
+        .diashow img:nth-child(2) {
+            animation-delay: 6s;
+        }
+
+        @keyframes bildwechsel {
+            0% { opacity: 0; }
+            8% { opacity: 1; }
+            42% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* Unterer Bereich */
+
+        footer {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        footer a {
+            color: #d6c7a1;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                height: 90px;
+            }
+
+            header h1 {
+                font-size: 27px;
+            }
+
+            .menue-button {
+                right: 12px;
+            }
+
+            .seitenmenue {
+                width: 85%;
+            }
+
+            .seitenmenue a {
+                font-size: 18px;
+                padding: 14px 8px;
+            }
+
+            .diashow {
+                height: 55vw;
+                min-height: 220px;
+                max-height: 360px;
+            }
+        }
     </style>
 
-<script data-goatcounter="https://pixlpaule.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script> 
-         
+    <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
 </head>
+
 <body>
 
-    <div id="top"></div>
+    <header>
+        <img src="bilder/Pixlpaule-logo.png" alt="Pixlpaule Nature Photography">
 
-    <a href="index.html">
-    <button>Start</button>
-    </a>
-    <a href="Galerie.html">
-        <button>Galerie</button>
-    </a>
+        <button class="menue-button"
+                onclick="menueOeffnen()"
+                aria-label="Menü öffnen"
+                aria-expanded="false">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </button>
+    </header>
 
-    <a href="voegel.html">
-    <button>Vögel</button>
-</a>
-    
-<a href="makro.html">
-    <button>Makro</button>
-</a>
+    <div class="menue-hintergrund" onclick="menueSchliessen()"></div>
 
-<a href="pilze.html">
-    <button>Pilze</button>
-</a>
+    <nav class="seitenmenue">
 
-<a href="natur.html">
-    <button>Natur</button>
-</a>
+        <div class="menue-kopf">
+            <img src="bilder/Pixlpaule-logo.png" alt="Pixlpaule Nature Photography">
+        </div>
 
-<a href="mix.html">
-    <button>Mix</button>
-</a>
+        <a href="index.html">STARTSEITE</a>
+        <a href="Galerie.html">GALERIE</a>
+        <a href="voegel.html">VÖGEL</a>
+        <a href="makro.html">MAKRO</a>
+        <a href="pilze.html">PILZE</a>
+        <a href="natur.html">NATUR</a>
+        <a href="mix.html">MIX</a>
+        <a href="ueber-mich.html">ÜBER MICH</a>
+        <a href="mein-weg.html">MEIN WEG</a>
+        <a href="kontakt.html">KONTAKT</a>
 
-<a href="ueber-mich.html">
-    <button>über mich</button>
-</a>
+    </nav>
 
+    <main>
 
-    <a href="mein-weg.html">
-    <button>Mein Weg</button>
-    </a>
+        <div class="diashow">
+            <img src="bilder/reh_startseite_web.webp"
+                 alt="Reh in der Natur">
 
-    <a href="kontakt.html">
-    <button>Kontakt</button>
-    </a>
+            <img src="bilder/DSC_3886_web.jpg"
+                
+        </div>
 
-    <div class="inhalt">
+    </main>
 
-    <h2>Willkommen bei Pixlpaule Naturfotografie</h2>
+    <footer>
+        <a href="impressum.html">Impressum</a> |
+        <a href="datenschutz.html">Datenschutz</a>
+    </footer>
 
-    <p>Schön, dass du hier bist.</p>
-    <p>Ich bin Pixlpaule und meine Leidenschaft ist die Naturfotografie.
-    Am liebsten bin ich früh am Morgen unterwegs, wenn die Landschaft
-    noch ruhig ist und Nebel über Wiesen und Feldern liegt.</p>
+    <script>
+        function menueOeffnen() {
+            document.querySelector(".seitenmenue").classList.add("offen");
+            document.querySelector(".menue-hintergrund").classList.add("offen");
+            document.querySelector(".menue-button").setAttribute("aria-expanded", "true");
+        }
 
-    <img src="bilder/reh_startseite_web.webp" width="700">
-
-    <p>Dabei geht es mir nicht nur darum, ein Tier vor die Kamera zu bekommen. 
-       Es sind die besonderen Begegnungen und Momente in der Natur, die für mich zählen
-       - ob Reh, Fuchs, Vogel oder einfach eine besondere Morgenstimmung.</p>
-
-    <p>Auf dieser Seite möchte ich einige dieser Momente mit euch teilen.</p>
-
-    <p>Viel Spaß beim Anschauen meiner Bilder!</p>
-
-    
-    <img src="bilder/fuchs.jpg" width="700">
-    <h5>Ein Rotfuchs auf einen Waldweg.</h5>
-
-  <a href="#top">
-    <button>↑ Nach oben</button>
-</a>
-
-</div>
- 
-<p>
-    <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a>
-</p>
+        function menueSchliessen() {
+            document.querySelector(".seitenmenue").classList.remove("offen");
+            document.querySelector(".menue-hintergrund").classList.remove("offen");
+            document.querySelector(".menue-button").setAttribute("aria-expanded", "false");
+        }
+    </script>
 
 </body>
 </html>
