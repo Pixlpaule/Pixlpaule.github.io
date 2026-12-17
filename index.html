@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1E281E">
+    <link rel="manifest" href="manifest.json">
 
     <title>Pixlpaule – Naturfotografie</title>
 
@@ -363,6 +365,14 @@
             document.querySelector(".menue-button").setAttribute("aria-expanded", "false");
         }
     </script>
-
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(() => console.log("App-Service Worker aktiviert"))
+                .catch(error => console.error("Service Worker Fehler:", error));
+        });
+    }
+</script>
 </body>
 </html>
