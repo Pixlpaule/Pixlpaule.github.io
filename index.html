@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pixelpaule – Naturfotografie</title>
+    <title>Pixlpaule – Naturfotografie</title>
 
     <style>
         * {
@@ -31,19 +31,13 @@
             position: relative;
         }
 
-        header h1 {
-            color: #d6c7a1;
-            font-size: 32px;
-            margin: 0;
-            text-shadow: 2px 2px 4px black;
-        }
-        
         header img {
             height: 85px;
             width: auto;
             max-width: 230px;
             object-fit: contain;
         }
+
         /* Menü-Schaltfläche */
 
         .menue-button {
@@ -161,7 +155,28 @@
             100% { opacity: 0; }
         }
 
-        /* Unterer Bereich */
+        /* Willkommenstext */
+
+        .willkommen {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 20px;
+            color: #d6c7a1;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .willkommen h2 {
+            font-size: 26px;
+            font-weight: normal;
+            margin: 0 0 15px 0;
+        }
+
+        .willkommen p {
+            margin: 0 0 12px 0;
+        }
+
+        /* Footer */
 
         footer {
             text-align: center;
@@ -174,13 +189,11 @@
             margin: 0 8px;
         }
 
+        /* Smartphone */
+
         @media (max-width: 600px) {
             header {
                 height: 90px;
-            }
-
-            header h1 {
-                font-size: 27px;
             }
 
             .menue-button {
@@ -201,17 +214,28 @@
                 min-height: 220px;
                 max-height: 360px;
             }
+
+            .willkommen {
+                font-size: 16px;
+                margin: 25px auto;
+            }
+
+            .willkommen h2 {
+                font-size: 21px;
+            }
         }
     </style>
 
     <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
+
 </head>
 
 <body>
 
     <header>
-        <img src="bilder/Pixlpaule-logo.png" alt="Pixlpaule Nature Photography">
+        <img src="bilder/Pixlpaule-logo.png"
+             alt="Pixlpaule Nature Photography">
 
         <button class="menue-button"
                 onclick="menueOeffnen()"
@@ -223,12 +247,14 @@
         </button>
     </header>
 
-    <div class="menue-hintergrund" onclick="menueSchliessen()"></div>
+    <div class="menue-hintergrund"
+         onclick="menueSchliessen()"></div>
 
     <nav class="seitenmenue">
 
         <div class="menue-kopf">
-            <img src="bilder/Pixlpaule-logo.png" alt="Pixlpaule Nature Photography">
+            <img src="bilder/Pixlpaule-logo.png"
+                 alt="Pixlpaule Nature Photography">
         </div>
 
         <a href="index.html">STARTSEITE</a>
@@ -246,13 +272,35 @@
 
     <main>
 
+        <!-- Diashow -->
+
         <div class="diashow">
+
             <img src="bilder/reh_startseite_web.webp"
                  alt="Reh in der Natur">
 
             <img src="bilder/DSC_3886_web.jpg"
-                
+                 alt="Naturaufnahme">
+
         </div>
+
+        <!-- Separater Willkommenstext unter der Diashow -->
+
+        <section class="willkommen">
+
+            <h2>Willkommen bei Pixlpaule – Nature Photography</h2>
+
+            <p>Schön, dass du den Weg auf meine Website gefunden hast!</p>
+
+            <p>Die Natur steckt voller kleiner Wunder. Man muss sich nur die Zeit nehmen, genau hinzuschauen. Ob ein Fuchs, ein Vogel oder die winzigen Details der Natur – es sind oft die unscheinbaren Augenblicke.</p>
+
+            <p>Die Naturfotografie bedeutet für mich, draußen unterwegs zu sein, zu beobachten und besondere Momente mit der Kamera festzuhalten.</p>
+
+            <p>Mit meinen Bildern möchte ich dich einladen, die Schönheit und Vielfalt unserer Natur aus meiner Perspektive zu entdecken.</p>
+
+            <p><strong>Viel Freude beim Anschauen und Entdecken!</strong></p>
+
+        </section>
 
     </main>
 
