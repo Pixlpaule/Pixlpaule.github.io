@@ -1,4 +1,4 @@
-const CACHE_NAME = "pixlpaule-v1";
+const CACHE_NAME = "pixlpaule-v2";
 
 const FILES_TO_CACHE = [
     "./",
