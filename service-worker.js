@@ -1,10 +1,18 @@
 
-const CACHE_NAME = "pixlpaule-v3";
+const CACHE_NAME = "pixlpaule-v4";
 
 const START_FILES = [
     "./",
     "./index.html",
-    "./manifest.json"
+    "./manifest.json",
+    "./bilder/mara.jpeg",
+    "./bilder/Pixlpaule-logo.png",
+    "./bilder/reh_startseite_web.webp",
+    "./bilder/DSC_4476_Mummeline2.webp",
+    "./bilder/DSC_3886_web.jpg",
+    "./bilder/favicon.png",
+    "./bilder/app-icon-180.png",
+    "./bilder/app-icon-512.png"
 ];
 
 // Service Worker installieren
