@@ -1,179 +1,450 @@
 
+<!DOCTYPE html>
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1E281E">
+    <meta name="description" content="Pilzfotografie von Pixlpaule – kleine Entdeckungen am Waldboden.">
 
-    <title>Pilze</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="bilder/favicon.png">
+    <link rel="apple-touch-icon" href="bilder/app-icon-180.png">
+
+    <title>Pilze – Pixlpaule</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            margin: 0;
+            padding: 0 20px;
             background-color: darkslategray;
-            background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("bilder/mara.jpeg");
+            color: #d6c7a1;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url("bilder/mara.jpeg");
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
+        }
+
+        .sprunglink {
+            position: absolute;
+            left: 10px;
+            top: -60px;
+            background: #1E281E;
             color: #d6c7a1;
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
-
-        h1, h2, h3, h4 {
-            color: rgb(80, 130, 40);
-            text-shadow: 2px 2px 4px black;
-        }
-
-        p {
-            color: #d6c7a1;
-            text-shadow: 2px 2px 4px black;
-        }
-
-        a {
-            color: #d6c7a1;
-            text-shadow: 2px 2px 4px black;
-        }
-
-        button {
-            font-size: 18px;
-            padding: 10px;
-            margin: 5px;
-            background-color: #d6c7a1;
-            color: #000;
-            border: none;
+            padding: 10px 14px;
             border-radius: 4px;
+            z-index: 2000;
+        }
+
+        .sprunglink:focus {
+            top: 10px;
+        }
+
+        /* Kopfbereich */
+
+        header {
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        header img {
+            width: 380px;
+            height: auto;
+            max-width: 60%;
+            object-fit: contain;
+        }
+
+        /* 3x3-Menü */
+
+        .menue-button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
             cursor: pointer;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 10px);
+            gap: 4px;
+        }
+
+        .menue-button span {
+            width: 10px;
+            height: 10px;
+            background-color: #d6c7a1;
+            border-radius: 2px;
+            box-shadow: 0 0 3px rgba(0,0,0,0.8);
+        }
+
+        .menue-button:focus-visible,
+        .seitenmenue a:focus-visible {
+            outline: 2px solid #d6c7a1;
+            outline-offset: 2px;
+        }
+
+        /* Seitliches Menü */
+
+        .seitenmenue {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: min(80%, 450px);
+            height: 100%;
+            background-color: #1E281E;
+            z-index: 1000;
+            transform: translateX(-100%);
+            visibility: hidden;
+            transition: transform 0.35s ease, visibility 0s linear 0.35s;
+            overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.4);
+        }
+
+        .seitenmenue.offen {
+            transform: translateX(0);
+            visibility: visible;
+            transition: transform 0.35s ease, visibility 0s;
+        }
+
+        .menue-kopf {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menue-kopf img {
+            width: 230px;
+            height: 115px;
+            max-width: 90%;
+            object-fit: contain;
+        }
+
+        .seitenmenue a {
+            display: block;
+            padding: 15px 10px;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            font-size: 19px;
+            border-bottom: 1px solid rgba(214,199,161,0.25);
+        }
+
+        .seitenmenue a:hover,
+        .seitenmenue a[aria-current="page"] {
+            background-color: rgba(214,199,161,0.15);
+        }
+
+        .menue-hintergrund {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 999;
+            display: none;
+        }
+
+        .menue-hintergrund.offen {
+            display: block;
+        }
+
+        /* Hauptinhalt */
+
+        main {
+            max-width: 900px;
+            margin: 20px auto 35px;
         }
 
         .inhalt {
             background-color: rgba(30, 40, 30, 0.82);
             padding: 25px;
-            margin-top: 25px;
             border-radius: 8px;
+            line-height: 1.6;
         }
 
-        img {
+        .inhalt h2 {
+            color: rgb(115, 170, 65);
+            font-size: 26px;
+            font-weight: normal;
+            text-shadow: 2px 2px 4px black;
+            margin: 0 0 18px;
+        }
+
+        .inhalt p {
+            color: #d6c7a1;
+            font-size: 18px;
+            line-height: 1.6;
+            text-shadow: 2px 2px 4px black;
+            margin: 0 0 14px;
+        }
+
+        /* Pilzbilder */
+
+        .inhalt img {
+            display: block;
             max-width: 100%;
             height: auto;
+            margin: 26px 0 8px;
+            border-radius: 4px;
         }
+
+        .nach-oben {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 14px;
+            background-color: #d6c7a1;
+            color: #000;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 4px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        footer a {
+            color: #d6c7a1;
+            text-decoration: none;
+            margin: 0 8px;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .seitenmenue,
+            .seitenmenue.offen {
+                transition: none;
+            }
+        }
+
+        /* Smartphone */
 
         @media (max-width: 600px) {
             body {
-                font-size: 17px;
-                margin: 0;
-                padding: 15px;
-                background-size: auto 100vh;
+                padding: 0 10px;
+            }
+
+            body::before {
+                background-size: auto 100%;
                 background-position: 75% center;
-                background-attachment: fixed;
-                overflow-x: hidden;
             }
 
-            h2 {
-                font-size: 24px;
+            header {
+                height: 110px;
             }
 
-            p {
+            header img {
+                width: 260px;
+                height: auto;
+                max-width: 75%;
+            }
+
+            .menue-button {
+                right: 2px;
+            }
+
+            .seitenmenue {
+                width: 85%;
+            }
+
+            .seitenmenue a {
+                font-size: 18px;
+                padding: 14px 8px;
+            }
+
+            main {
+                margin-top: 15px;
+            }
+
+            .inhalt {
+                padding: 15px;
+            }
+
+            .inhalt h2 {
+                font-size: 23px;
+            }
+
+            .inhalt p {
                 font-size: 17px;
                 line-height: 1.5;
-            }
-
-            a {
-                display: inline-block;
-            }
-
-            button {
-                font-size: 16px;
-                padding: 8px 12px;
-                margin: 4px 2px;
-            }
-
-            img {
-                max-width: 100%;
-                height: auto;
             }
         }
     </style>
 
-<script data-goatcounter="https://pixlpaule.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-            
+    <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
 </head>
 
 <body>
 
-<div id="top"></div>
+    <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
 
-<a href="index.html"><button>Start</button></a>
-<a href="galerie.html"><button>Galerie</button></a>
-<a href="voegel.html"><button>Vögel</button></a>
-<a href="makro.html"><button>Makro</button></a>
-<a href="pilze.html"><button>Pilze</button></a>
-<a href="natur.html"><button>Natur</button></a>
-<a href="mix.html"><button>Mix</button></a>
-<a href="ueber-mich.html"><button>Über mich</button></a>
-<a href="mein-weg.html"><button>Mein Weg</button></a>
-<a href="kontakt.html"><button>Kontakt</button></a>
+    <header id="top">
+        <a href="index.html">
+            <img src="bilder/Pixlpaule-logo.png"
+                 alt="Pixlpaule Nature Photography">
+        </a>
 
-<div class="inhalt">
+        <button class="menue-button"
+                type="button"
+                aria-label="Menü öffnen"
+                aria-expanded="false"
+                aria-controls="hauptmenue">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </button>
+    </header>
 
-    <h2>Pilze</h2>
+    <div class="menue-hintergrund"></div>
 
-    <p>Kleine Entdeckungen am Waldboden.</p>
+    <nav class="seitenmenue" id="hauptmenue" aria-label="Hauptmenü">
 
-    <img src="bilder/fliegenpilz_web.webp" width="700">
-    <p>Fliegenpilz</p>
+        <div class="menue-kopf">
+            <img src="bilder/Pixlpaule-logo.png"
+                 alt="Pixlpaule Nature Photography">
+        </div>
 
-    <img src="bilder/DSC_5687_WEB.jpg" width="700">
-    <p>Pilz mit schönen Hut</p>
+        <a href="index.html">STARTSEITE</a>
+        <a href="galerie.html">GALERIE</a>
+        <a href="voegel.html">VÖGEL</a>
+        <a href="makro.html">MAKRO</a>
+        <a href="pilze.html" aria-current="page">PILZE</a>
+        <a href="natur.html">NATUR</a>
+        <a href="mix.html">MIX</a>
+        <a href="ueber-mich.html">ÜBER MICH</a>
+        <a href="mein-weg.html">MEIN WEG</a>
+        <a href="app.html">APP</a>
+        <a href="kontakt.html">KONTAKT</a>
 
-    <img src="bilder/DSC_4495_WEB.jpg" width="700">
-    <p>kleiner Pilz</p>
+    </nav>
 
-    <img src="bilder/DSC_5690_web_original.webp" width="700">
-    <p>Drei kleine Pilze im Wald</p>
+    <div class="menue-hintergrund"></div>
 
-    <img src="bilder/DSC_5402_WEB_1920.jpg" width="700">
-    <p>Fantasievoll</p>
+    <main id="inhalt">
 
-    <img src="bilder/pixlpaule_pilz_spinne_web(1).jpg" width="700">
-    <p>Pilz mit Ameise</p>
+        <div class="inhalt">
 
-    <img src="bilder/DSC_5851_web_original.webp" width="700">
-    <p>Ein kleiner Pilz im Wald</p>
+            <h2>Pilze</h2>
 
-    <img src="bilder/pilz_web.webp" width="700">
-    <p>Parasolpilz</p>
+            <p>Kleine Entdeckungen am Waldboden.</p>
 
-    <img src="bilder/DSC_5150_WEB.jpg" width="700">
-    <p>Pilzgruppe</p>
+            <img src="bilder/fliegenpilz_web.webp" width="700" alt="Fliegenpilz" loading="lazy" decoding="async">
+            <p>Fliegenpilz</p>
 
-    <img src="bilder/Pixlpaule_Pilz_Spinne_WEB.jpg" width="700">
-    <p>Pilz mit Spinne</p>
+            <img src="bilder/DSC_5687_WEB.jpg" width="700" alt="Pilz mit schönen Hut" loading="lazy" decoding="async">
+            <p>Pilz mit schönen Hut</p>
 
-    <img src="bilder/DSC_5883_WEB_1920.jpg" width="700">
-    <p>ganz viele Pilze</p>
+            <img src="bilder/DSC_4495_WEB.jpg" width="700" alt="Kleiner Pilz" loading="lazy" decoding="async">
+            <p>kleiner Pilz</p>
 
-    <img src="bilder/DSC_5831_WEB_1920.jpg" width="700">
-    <p>2 Pilze</p>
+            <img src="bilder/DSC_5690_web_original.webp" width="700" alt="Drei kleine Pilze im Wald" loading="lazy" decoding="async">
+            <p>Drei kleine Pilze im Wald</p>
 
-    <img src="bilder/DSC_5617_WEB_1920.jpg" width="700">
-    <p>leuchtener Pilz</p>
+            <img src="bilder/DSC_5402_WEB_1920.jpg" width="700" alt="Fantasievoller Pilz" loading="lazy" decoding="async">
+            <p>Fantasievoll</p>
 
-    <img src="bilder/pilz_wald_web.webp" width="700">
-    <p>Unter dem Blätterdach</p>
+            <img src="bilder/pixlpaule_pilz_spinne_web(1).jpg" width="700" alt="Pilz mit Ameise" loading="lazy" decoding="async">
+            <p>Pilz mit Ameise</p>
 
-    <a href="#top">
-        <button>↑ Nach oben</button>
-    </a>
+            <img src="bilder/DSC_5851_web_original.webp" width="700" alt="Ein kleiner Pilz im Wald" loading="lazy" decoding="async">
+            <p>Ein kleiner Pilz im Wald</p>
 
-</div>
+            <img src="bilder/pilz_web.webp" width="700" alt="Parasolpilz" loading="lazy" decoding="async">
+            <p>Parasolpilz</p>
 
-<p>
-    <a href="impressum.html">Impressum</a> |
-    <a href="datenschutz.html">Datenschutz</a>
-</p>
+            <img src="bilder/DSC_5150_WEB.jpg" width="700" alt="Pilzgruppe" loading="lazy" decoding="async">
+            <p>Pilzgruppe</p>
+
+            <img src="bilder/Pixlpaule_Pilz_Spinne_WEB.jpg" width="700" alt="Pilz mit Spinne" loading="lazy" decoding="async">
+            <p>Pilz mit Spinne</p>
+
+            <img src="bilder/DSC_5883_WEB_1920.jpg" width="700" alt="Viele Pilze" loading="lazy" decoding="async">
+            <p>ganz viele Pilze</p>
+
+            <img src="bilder/DSC_5831_WEB_1920.jpg" width="700" alt="Zwei Pilze" loading="lazy" decoding="async">
+            <p>2 Pilze</p>
+
+            <img src="bilder/DSC_5617_WEB_1920.jpg" width="700" alt="Leuchtender Pilz" loading="lazy" decoding="async">
+            <p>leuchtener Pilz</p>
+
+            <img src="bilder/pilz_wald_web.webp" width="700" alt="Pilze unter dem Blätterdach" loading="lazy" decoding="async">
+            <p>Unter dem Blätterdach</p>
+
+            <a class="nach-oben" href="#top">↑ Nach oben</a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <a href="impressum.html">Impressum</a> |
+        <a href="datenschutz.html">Datenschutz</a>
+    </footer>
+
+    <script>
+        const menue = document.querySelector(".seitenmenue");
+        const hintergrund = document.querySelector(".menue-hintergrund");
+        const knopf = document.querySelector(".menue-button");
+
+        function menueOeffnen() {
+            menue.classList.add("offen");
+            hintergrund.classList.add("offen");
+            knopf.setAttribute("aria-expanded", "true");
+            menue.querySelector("a").focus();
+        }
+
+        function menueSchliessen() {
+            menue.classList.remove("offen");
+            hintergrund.classList.remove("offen");
+            knopf.setAttribute("aria-expanded", "false");
+            knopf.focus();
+        }
+
+        knopf.addEventListener("click", () => {
+            if (menue.classList.contains("offen")) {
+                menueSchliessen();
+            } else {
+                menueOeffnen();
+            }
+        });
+
+        hintergrund.addEventListener("click", menueSchliessen);
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && menue.classList.contains("offen")) {
+                menueSchliessen();
+            }
+        });
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .catch(error => console.error("Service Worker Fehler:", error));
+            });
+        }
+    </script>
 
 </body>
 </html>
-```

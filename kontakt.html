@@ -1,164 +1,367 @@
+
 <!DOCTYPE html>
 <html lang="de">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Kontakt - Pixlpaule Naturfotografie</title>
+
+    <meta name="description" content="Kontakt zu Pixlpaule Nature Photography.">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="bilder/app-icon-180.png">
+    <link rel="apple-touch-icon" href="bilder/app-icon-180.png">
+
     <style>
-    body {
-    background-color: darkslategray;
-    background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("bilder/mara.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: #d6c7a1;
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-h1, h2, h3, h4 {
-    color: rgb(80, 130, 40);
-    text-shadow: 2px 2px 4px black;
-}
+        body {
+            margin: 0;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #d6c7a1;
+            background: darkslategray;
+        }
 
-p {
-    color: #d6c7a1;
-    font-size: 18px;
-    line-height: 1.6;
-    text-shadow: 2px 2px 4px black;
-}
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url("bilder/mara.jpeg") center / cover no-repeat;
+        }
 
-a {
-    color: #d6c7a1;
-    text-shadow: 2px 2px 4px black;
-}
+        header {
+            position: relative;
+            max-width: 900px;
+            height: 140px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-button {
-    font-size: 18px;
-    padding: 10px;
-    margin: 5px;
-    background-color: #d6c7a1;
-    color: #000;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
+        .logo {
+            width: 300px;
+            max-width: 70%;
+            height: auto;
+        }
 
-.inhalt {
-    background-color: rgba(30, 40, 30, 0.82);
-    padding: 25px;
-    margin-top: 25px;
-    border-radius: 8px;
-}
+        .menue-button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 10px);
+            gap: 4px;
+        }
 
-@media (max-width: 600px) {
-    body {
-        margin: 0;
-        padding: 15px;
-        font-size: 17px;
-        overflow-x: hidden;
-        background-size: auto 100vh;
-        background-position: 75% center;
-        background-attachment: fixed;
-    }
+        .menue-button span {
+            width: 10px;
+            height: 10px;
+            background-color: #d6c7a1;
+            border-radius: 2px;
+            box-shadow: 0 0 3px rgba(0,0,0,0.8);
+        }
 
-    h1 {
-        font-size: 30px;
-    }
+        .menue-button:focus-visible {
+            outline: 2px solid #d6c7a1;
+            outline-offset: 5px;
+        }
 
-    h2 {
-        font-size: 24px;
-    }
+        .menue-hintergrund {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 999;
+            display: none;
+        }
 
-    p {
-        font-size: 17px;
-        line-height: 1.5;
-    }
+        .menue-hintergrund.offen {
+            display: block;
+        }
 
-    a {
-        display: inline-block;
-    }
+        .seitenmenue {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: min(80%, 450px);
+            height: 100%;
+            background: #1E281E;
+            z-index: 1000;
+            transform: translateX(-100%);
+            visibility: hidden;
+            transition: transform 0.35s ease, visibility 0.35s;
+            overflow-y: auto;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.5);
+        }
 
-    button {
-        font-size: 16px;
-        padding: 8px 12px;
-        margin: 4px 2px;
-    }
+        .seitenmenue.offen {
+            transform: translateX(0);
+            visibility: visible;
+            transition: transform 0.35s ease;
+        }
 
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-}
-</style>
+        .menue-kopf {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-<script data-goatcounter="https://pixlpaule.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-        
+        .menue-kopf img {
+            width: 230px;
+            max-width: 80%;
+            height: auto;
+        }
 
+        .seitenmenue a {
+            display: block;
+            padding: 15px 10px;
+            text-align: center;
+            color: #d6c7a1;
+            text-decoration: none;
+            font-size: 19px;
+            border-bottom: 1px solid rgba(214,199,161,0.2);
+        }
+
+        .seitenmenue a:hover,
+        .seitenmenue a[aria-current="page"] {
+            background: #354535;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 25px auto;
+        }
+
+        .inhalt {
+            background-color: rgba(30, 40, 30, 0.82);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h1, h2, h3, h4 {
+            color: rgb(80, 130, 40);
+            text-shadow: 2px 2px 4px black;
+        }
+
+        p {
+            color: #d6c7a1;
+            font-size: 18px;
+            line-height: 1.6;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        .inhalt a {
+            color: #d6c7a1;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 15px;
+            text-align: center;
+        }
+
+        footer a {
+            color: #d6c7a1;
+        }
+
+        .sprunglink {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .sprunglink:focus {
+            left: 10px;
+            top: 10px;
+            z-index: 2000;
+            padding: 10px;
+            background: #1E281E;
+            color: #d6c7a1;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0 10px;
+            }
+
+            body::before {
+                background-size: auto 100%;
+                background-position: 75% center;
+            }
+
+            header {
+                height: 110px;
+            }
+
+            .logo {
+                width: 260px;
+                max-width: 75%;
+            }
+
+            .menue-button {
+                right: 2px;
+            }
+
+            .seitenmenue {
+                width: 85%;
+            }
+
+            .seitenmenue a {
+                font-size: 18px;
+                padding: 14px 8px;
+            }
+
+            main {
+                margin-top: 15px;
+            }
+
+            .inhalt {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            p {
+                font-size: 17px;
+                line-height: 1.5;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .seitenmenue,
+            .seitenmenue.offen {
+                transition: none;
+            }
+        }
+    </style>
+
+    <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body>
 
-<a href="index.html">
-    <button>Start</button>
-</a>
+<a class="sprunglink" href="#hauptinhalt">Zum Inhalt springen</a>
 
-<a href="galerie.html">
-    <button>Galerie</button>
-</a>
+<header>
+    <img class="logo"
+         src="bilder/Pixlpaule-logo.png"
+         alt="Pixlpaule Nature Photography">
 
-<a href="voegel.html">
-    <button>Vögel</button>
-</a>
+    <button class="menue-button"
+            type="button"
+            aria-label="Menü öffnen"
+            aria-expanded="false"
+            aria-controls="hauptmenue">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </button>
+</header>
 
-<a href="ueber-mich.html">
-    <button>Über mich</button>
-</a>
+<div class="menue-hintergrund"></div>
 
-<a href="mein-weg.html">
-    <button>Mein Weg</button>
-</a>
+<nav class="seitenmenue" id="hauptmenue" aria-label="Hauptmenü">
 
-<a href="makro.html">
-    <button>Makro</button>
-</a>
+    <div class="menue-kopf">
+        <img src="bilder/Pixlpaule-logo.png"
+             alt="Pixlpaule Nature Photography">
+    </div>
 
-<a href="pilze.html">
-    <button>Pilze</button>
-</a>
+    <a href="index.html">STARTSEITE</a>
+    <a href="galerie.html">GALERIE</a>
+    <a href="voegel.html">VÖGEL</a>
+    <a href="makro.html">MAKRO</a>
+    <a href="pilze.html">PILZE</a>
+    <a href="natur.html">NATUR</a>
+    <a href="mix.html">MIX</a>
+    <a href="ueber-mich.html">ÜBER MICH</a>
+    <a href="mein-weg.html">MEIN WEG</a>
+    <a href="app.html">APP</a>
+    <a href="kontakt.html" aria-current="page">KONTAKT</a>
 
-<a href="natur.html">
-    <button>Natur</button>
-</a>
+</nav>
 
-<a href="mix.html">
-    <button>Mix</button>
-</a>
+<main id="hauptinhalt">
 
-<a href="kontakt.html">
-    <button>Kontakt</button>
-</a>
+    <div class="inhalt">
 
-<div class="inhalt">
+        <h1>Kontakt</h1>
 
-    <h1>Kontakt</h1>
-<p>Du möchtest Kontakt mit mir aufnehmen?
-   Dann freue ich mich über deine Nachricht.
-</p> 
+        <p>
+            Du möchtest Kontakt mit mir aufnehmen?
+            Dann freue ich mich über deine Nachricht.
+        </p>
 
-<p>E-Mail: <a href="mailto:pixlpaule@web.de">pixlpaule@web.de</a></p>
+        <p>
+            E-Mail:
+            <a href="mailto:pixlpaule@web.de">pixlpaule@web.de</a>
+        </p>
 
-<p>
-    <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a>
-</p>
+    </div>
 
-</div>
+</main>
+
+<footer>
+    <p>
+        <a href="impressum.html">Impressum</a> |
+        <a href="datenschutz.html">Datenschutz</a>
+    </p>
+</footer>
+
+<script>
+    const menue = document.querySelector(".seitenmenue");
+    const hintergrund = document.querySelector(".menue-hintergrund");
+    const knopf = document.querySelector(".menue-button");
+
+    function menueOeffnen() {
+        menue.classList.add("offen");
+        hintergrund.classList.add("offen");
+        knopf.setAttribute("aria-expanded", "true");
+        menue.querySelector("a").focus();
+    }
+
+    function menueSchliessen() {
+        menue.classList.remove("offen");
+        hintergrund.classList.remove("offen");
+        knopf.setAttribute("aria-expanded", "false");
+        knopf.focus();
+    }
+
+    knopf.addEventListener("click", menueOeffnen);
+    hintergrund.addEventListener("click", menueSchliessen);
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menue.classList.contains("offen")) {
+            menueSchliessen();
+        }
+    });
+
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .catch(error => console.error("Service Worker Fehler:", error));
+        });
+    }
+</script>
 
 </body>
-
 </html>
