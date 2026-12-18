@@ -1,11 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1E281E">
+    <meta name="description" content="Pixlpaule – Naturfotografie: Vögel, Makro, Pilze und Naturmomente, draußen beobachtet und mit der Kamera festgehalten.">
+
     <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="bilder/favicon.png">
+    <link rel="apple-touch-icon" href="bilder/app-icon-180.png">
 
     <title>Pixlpaule – Naturfotografie</title>
 
@@ -18,15 +21,41 @@
             margin: 0;
             padding: 0 20px;
             background-color: darkslategray;
+            color: #d6c7a1;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hintergrundbild: fest hinterlegt über ein eigenes Element.
+           "background-attachment: fixed" ruckelt bzw. fehlt auf dem iPhone. */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
             background-image:
                 linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
                 url("bilder/mara.jpeg");
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
+        }
+
+        /* Für Tastatur-Nutzer: direkt zum Inhalt springen */
+
+        .sprunglink {
+            position: absolute;
+            left: 10px;
+            top: -60px;
+            background: #1E281E;
             color: #d6c7a1;
-            font-family: Arial, sans-serif;
-            overflow-x: hidden;
+            padding: 10px 14px;
+            border-radius: 4px;
+            z-index: 2000;
+        }
+
+        .sprunglink:focus {
+            top: 10px;
         }
 
         /* Kopfbereich */
@@ -65,8 +94,15 @@
         .menue-button span {
             width: 10px;
             height: 10px;
-            background-color: #1E281E;
+            background-color: #d6c7a1;
             border-radius: 2px;
+            box-shadow: 0 0 3px rgba(0,0,0,0.8);
+        }
+
+        .menue-button:focus-visible,
+        .seitenmenue a:focus-visible {
+            outline: 2px solid #d6c7a1;
+            outline-offset: 2px;
         }
 
         /* Seitliches Menü */
@@ -80,13 +116,16 @@
             background-color: #1E281E;
             z-index: 1000;
             transform: translateX(-100%);
-            transition: transform 0.35s ease;
+            visibility: hidden;
+            transition: transform 0.35s ease, visibility 0s linear 0.35s;
             overflow-y: auto;
             box-shadow: 5px 0 15px rgba(0,0,0,0.4);
         }
 
         .seitenmenue.offen {
             transform: translateX(0);
+            visibility: visible;
+            transition: transform 0.35s ease, visibility 0s;
         }
 
         .menue-kopf {
@@ -142,7 +181,7 @@
             border-radius: 8px;
         }
 
-        /* Diashow */
+        /* Diashow mit weichem Übergang */
 
         .diashow {
             position: relative;
@@ -172,11 +211,11 @@
         }
 
         @keyframes bildwechsel {
-            0% { opacity: 0; }
-            5.56% { opacity: 1; }
-            27.78% { opacity: 1; }
-            33.33% { opacity: 0; }
-            100% { opacity: 0; }
+            0%      { opacity: 0; }
+            5.56%   { opacity: 1; }
+            33.33%  { opacity: 1; }
+            38.89%  { opacity: 0; }
+            100%    { opacity: 0; }
         }
 
         /* Willkommenstext */
@@ -190,7 +229,7 @@
         }
 
         .willkommen h2 {
-            color: rgb(80, 130, 40);
+            color: rgb(115, 170, 65);
             font-size: 26px;
             font-weight: normal;
             text-shadow: 2px 2px 4px black;
@@ -215,14 +254,33 @@
             text-shadow: 2px 2px 4px black;
         }
 
+        /* Weniger Bewegung, wenn das Gerät es so eingestellt hat */
+
+        @media (prefers-reduced-motion: reduce) {
+            .diashow img {
+                animation: none;
+            }
+
+            .diashow img:first-child {
+                opacity: 1;
+            }
+
+            .seitenmenue,
+            .seitenmenue.offen {
+                transition: none;
+            }
+        }
+
         /* Smartphone */
 
         @media (max-width: 600px) {
             body {
                 padding: 0 10px;
-                background-size: auto 100vh;
+            }
+
+            body::before {
+                background-size: auto 100%;
                 background-position: 75% center;
-                background-attachment: fixed;
             }
 
             header {
@@ -280,24 +338,28 @@
 
 <body>
 
+    <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+
     <header>
-        <img src="bilder/Pixlpaule-logo.png"
-             alt="Pixlpaule Nature Photography">
+        <a href="index.html">
+            <img src="bilder/Pixlpaule-logo.png"
+                 alt="Pixlpaule Nature Photography">
+        </a>
 
         <button class="menue-button"
-                onclick="menueOeffnen()"
+                type="button"
                 aria-label="Menü öffnen"
-                aria-expanded="false">
+                aria-expanded="false"
+                aria-controls="hauptmenue">
             <span></span><span></span><span></span>
             <span></span><span></span><span></span>
             <span></span><span></span><span></span>
         </button>
     </header>
 
-    <div class="menue-hintergrund"
-         onclick="menueSchliessen()"></div>
+    <div class="menue-hintergrund"></div>
 
-    <nav class="seitenmenue">
+    <nav class="seitenmenue" id="hauptmenue" aria-label="Hauptmenü">
 
         <div class="menue-kopf">
             <img src="bilder/Pixlpaule-logo.png"
@@ -305,7 +367,7 @@
         </div>
 
         <a href="index.html">STARTSEITE</a>
-        <a href="Galerie.html">GALERIE</a>
+        <a href="galerie.html">GALERIE</a>
         <a href="voegel.html">VÖGEL</a>
         <a href="makro.html">MAKRO</a>
         <a href="pilze.html">PILZE</a>
@@ -318,20 +380,25 @@
 
     </nav>
 
-    <main>
+    <main id="inhalt">
 
         <div class="inhalt">
 
             <div class="diashow">
 
                 <img src="bilder/reh_startseite_web.webp"
-                     alt="Reh in der Natur">
+                     alt="Reh in der Natur"
+                     decoding="async">
 
+                <!-- TODO: Alt-Text anpassen -->
                 <img src="bilder/DSC_4476_Mummeline2.webp"
-                     alt="Naturaufnahme">
+                     alt="Naturaufnahme"
+                     decoding="async">
 
+                <!-- TODO: Alt-Text anpassen -->
                 <img src="bilder/DSC_3886_web.jpg"
-                     alt="Naturaufnahme">
+                     alt="Naturaufnahme"
+                     decoding="async">
 
             </div>
 
@@ -361,24 +428,36 @@
     </footer>
 
     <script>
+        const menue = document.querySelector(".seitenmenue");
+        const hintergrund = document.querySelector(".menue-hintergrund");
+        const knopf = document.querySelector(".menue-button");
+
         function menueOeffnen() {
-            document.querySelector(".seitenmenue").classList.add("offen");
-            document.querySelector(".menue-hintergrund").classList.add("offen");
-            document.querySelector(".menue-button").setAttribute("aria-expanded", "true");
+            menue.classList.add("offen");
+            hintergrund.classList.add("offen");
+            knopf.setAttribute("aria-expanded", "true");
+            menue.querySelector("a").focus();
         }
 
         function menueSchliessen() {
-            document.querySelector(".seitenmenue").classList.remove("offen");
-            document.querySelector(".menue-hintergrund").classList.remove("offen");
-            document.querySelector(".menue-button").setAttribute("aria-expanded", "false");
+            menue.classList.remove("offen");
+            hintergrund.classList.remove("offen");
+            knopf.setAttribute("aria-expanded", "false");
+            knopf.focus();
         }
-    </script>
 
-    <script>
+        knopf.addEventListener("click", menueOeffnen);
+        hintergrund.addEventListener("click", menueSchliessen);
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && menue.classList.contains("offen")) {
+                menueSchliessen();
+            }
+        });
+
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
                 navigator.serviceWorker.register("./service-worker.js")
-                    .then(() => console.log("App-Service Worker aktiviert"))
                     .catch(error => console.error("Service Worker Fehler:", error));
             });
         }
