@@ -659,6 +659,9 @@
             }
         });
 
+        /* X-Schaltfläche und schwarzer Hintergrund schließen die Ansicht. */
+        boxZu.addEventListener("click", bildSchliessen);
+
         box.addEventListener("click", event => {
             if (event.target === box) {
                 bildSchliessen();
