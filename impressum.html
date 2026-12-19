@@ -1,154 +1,477 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impressum - Pixlpaule Naturfotografie</title>
+    <meta name="theme-color" content="#1E281E">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="bilder/favicon.png">
+    <link rel="apple-touch-icon" href="bilder/app-icon-180.png">
+
+    <title>Impressum – Pixlpaule Naturfotografie</title>
+
     <style>
-    body {
-    background-color: darkslategray;
-    background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("bilder/mara.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: #d6c7a1;
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-h1, h2, h3, h4 {
-    color: rgb(80, 130, 40);
-    text-shadow: 2px 2px 4px black;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-p {
-    color: #d6c7a1;
-    font-size: 18px;
-    line-height: 1.6;
-    text-shadow: 2px 2px 4px black;
-}
+        body {
+            margin: 0;
+            padding: 0 20px;
+            background-color: darkslategray;
+            color: #d6c7a1;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
 
-a {
-    color: #d6c7a1;
-    text-shadow: 2px 2px 4px black;
-}
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url("bilder/mara.jpeg");
+            background-size: cover;
+            background-position: center;
+        }
 
-button {
-    font-size: 18px;
-    padding: 10px;
-    margin: 5px;
-    background-color: #d6c7a1;
-    color: #000;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
+        .sprunglink {
+            position: absolute;
+            left: 10px;
+            top: -60px;
+            background: #1E281E;
+            color: #d6c7a1;
+            padding: 10px 14px;
+            border-radius: 4px;
+            z-index: 2000;
+        }
 
-.inhalt {
-    background-color: rgba(30, 40, 30, 0.82);
-    padding: 25px;
-    margin-top: 25px;
-    border-radius: 8px;
-}
+        .sprunglink:focus {
+            top: 10px;
+        }
 
-@media (max-width: 600px) {
-    body {
-        margin: 0;
-        padding: 15px;
-        font-size: 17px;
-        overflow-x: hidden;
-        background-size: auto 100vh;
-        background-position: 75% center;
-        background-attachment: fixed;
-    }
+        /* Kopfbereich */
 
-    h1 {
-        font-size: 30px;
-    }
+        header {
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
 
-    h2 {
-        font-size: 24px;
-    }
+        header img {
+            width: 380px;
+            height: auto;
+            max-width: 60%;
+            object-fit: contain;
+        }
 
-    p {
-        font-size: 17px;
-        line-height: 1.5;
-    }
+        /* 3x3-Menü */
 
-    a {
-        display: inline-block;
-    }
+        .menue-button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 10px);
+            gap: 4px;
+        }
 
-    button {
-        font-size: 16px;
-        padding: 8px 12px;
-        margin: 4px 2px;
-    }
+        .menue-button span {
+            width: 10px;
+            height: 10px;
+            background-color: #d6c7a1;
+            border-radius: 2px;
+            box-shadow: 0 0 3px rgba(0,0,0,0.8);
+        }
 
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-}
+        .menue-button:focus-visible,
+        .seitenmenue a:focus-visible,
+        .nach-oben:focus-visible {
+            outline: 2px solid #d6c7a1;
+            outline-offset: 2px;
+        }
 
-</style>
+        /* Seitliches Menü */
+
+        .seitenmenue {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: min(80%, 450px);
+            height: 100%;
+            background-color: #1E281E;
+            z-index: 1000;
+            transform: translateX(-100%);
+            visibility: hidden;
+            transition: transform 0.35s ease, visibility 0s linear 0.35s;
+            overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.4);
+        }
+
+        .seitenmenue.offen {
+            transform: translateX(0);
+            visibility: visible;
+            transition: transform 0.35s ease, visibility 0s;
+        }
+
+        .menue-kopf {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menue-kopf img {
+            width: 230px;
+            height: 115px;
+            max-width: 90%;
+            object-fit: contain;
+        }
+
+        .seitenmenue a {
+            display: block;
+            padding: 15px 10px;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            font-size: 19px;
+            border-bottom: 1px solid rgba(214,199,161,0.25);
+        }
+
+        .seitenmenue a:hover,
+        .seitenmenue a[aria-current="page"] {
+            background-color: rgba(214,199,161,0.15);
+        }
+
+        .menue-hintergrund {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 999;
+            display: none;
+        }
+
+        .menue-hintergrund.offen {
+            display: block;
+        }
+
+        /* Hauptinhalt */
+
+        main {
+            max-width: 900px;
+            margin: 20px auto 35px;
+        }
+
+        .inhalt {
+            background-color: rgba(30, 40, 30, 0.82);
+            padding: 25px;
+            border-radius: 8px;
+            font-size: 17px;
+            line-height: 1.65;
+        }
+
+        .inhalt h1,
+        .inhalt h2,
+        .inhalt h3 {
+            color: rgb(115, 170, 65);
+            font-weight: normal;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        .inhalt h1 {
+            font-size: 30px;
+            margin: 0 0 20px;
+        }
+
+        .inhalt h2 {
+            font-size: 25px;
+            margin: 34px 0 12px;
+        }
+
+        .inhalt h3 {
+            font-size: 20px;
+            margin: 26px 0 10px;
+        }
+
+        .inhalt h4 {
+            color: #e6d9b3;
+            font-size: 17px;
+            margin: 20px 0 8px;
+        }
+
+        .inhalt p {
+            margin: 0 0 14px;
+        }
+
+        .inhalt a {
+            color: #d6c7a1;
+        }
+
+        /* Runder Nach-oben-Knopf */
+
+        .nach-oben {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background-color: #d6c7a1;
+            color: #1E281E;
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+            z-index: 900;
+            display: none;
+        }
+
+        .nach-oben.sichtbar {
+            display: block;
+        }
+
+        .nach-oben:hover {
+            background-color: #eee2c3;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        footer a {
+            color: #d6c7a1;
+            text-decoration: none;
+            margin: 0 8px;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .seitenmenue,
+            .seitenmenue.offen {
+                transition: none;
+            }
+        }
+
+        /* Smartphone */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0 10px;
+            }
+
+            body::before {
+                background-size: auto 100%;
+                background-position: 75% center;
+            }
+
+            header {
+                height: 110px;
+            }
+
+            header img {
+                width: 260px;
+                height: auto;
+                max-width: 75%;
+            }
+
+            .menue-button {
+                right: 2px;
+            }
+
+            .seitenmenue {
+                width: 85%;
+            }
+
+            .seitenmenue a {
+                font-size: 18px;
+                padding: 14px 8px;
+            }
+
+            main {
+                margin-top: 15px;
+            }
+
+            .inhalt {
+                padding: 15px;
+                font-size: 16px;
+            }
+
+            .inhalt h1 {
+                font-size: 26px;
+            }
+
+            .inhalt h2 {
+                font-size: 22px;
+            }
+
+            .inhalt h3 {
+                font-size: 18px;
+            }
+
+            .nach-oben {
+                right: 15px;
+                bottom: 15px;
+            }
+        }
+    </style>
+
+    <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
 
 </head>
 
 <body>
 
-<a href="index.html">
-    <button>Start</button>
-</a>
+    <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
 
-<a href="galerie.html">
-    <button>Galerie</button>
-</a>
+    <header id="top">
+        <a href="index.html">
+            <img src="bilder/Pixlpaule-logo.png"
+                 alt="Pixlpaule Nature Photography">
+        </a>
 
-<a href="voegel.html">
-    <button>Vögel</button>
-</a>
+        <button class="menue-button"
+                type="button"
+                aria-label="Menü öffnen"
+                aria-expanded="false"
+                aria-controls="hauptmenue">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </button>
+    </header>
 
-<a href="makro.html"><button>Makro</button></a>
-<a href="pilze.html"><button>Pilze</button></a>
-<a href="natur.html"><button>Natur</button></a>
-<a href="mix.html"><button>Mix</button></a>
+    <div class="menue-hintergrund"></div>
 
-<a href="ueber-mich.html">
-    <button>Über mich</button>
-</a>
+    <nav class="seitenmenue" id="hauptmenue" aria-label="Hauptmenü">
 
-<a href="mein-weg.html">
-    <button>Mein Weg</button>
-</a>
+        <div class="menue-kopf">
+            <img src="bilder/Pixlpaule-logo.png"
+                 alt="Pixlpaule Nature Photography">
+        </div>
 
-<a href="kontakt.html">
-    <button>Kontakt</button>
-</a>
+        <a href="index.html">STARTSEITE</a>
+        <a href="galerie.html">GALERIE</a>
+        <a href="voegel.html">VÖGEL</a>
+        <a href="makro.html">MAKRO</a>
+        <a href="pilze.html">PILZE</a>
+        <a href="natur.html">NATUR</a>
+        <a href="mix.html">MIX</a>
+        <a href="ueber-mich.html">ÜBER MICH</a>
+        <a href="mein-weg.html">MEIN WEG</a>
+        <a href="app.html">APP</a>
+        <a href="kontakt.html">KONTAKT</a>
 
-<div class="inhalt">
+    </nav>
 
-    <h1>Impressum</h1>
+    <main id="inhalt">
 
-<p>
-David Paul<br>
-Hubertusstr. 22<br>
-31536 Mardorf
-</p>
+        <div class="inhalt">
 
-<h2>Kontakt</h2>
+            <h1>Impressum</h1>
 
-<p>
-Quelle: <a href="https://www.e-recht24.de">e-recht24.de</a>
-</p>
-<p>E-Mail: <a href="mailto:pixlpaule@web.de">pixlpaule@web.de</a></p>
+            <h2>Angaben gemäß § 5 DDG</h2>
 
-</div>
+            <p>
+                David Paul<br>
+                Hubertusstr. 22<br>
+                31536 Mardorf
+            </p>
+
+            <h2>Kontakt</h2>
+
+            <p>
+                E-Mail: <a href="mailto:pixlpaule@web.de">pixlpaule@web.de</a>
+            </p>
+
+            <p>
+                Quelle:
+                <a href="https://www.e-recht24.de" target="_blank" rel="noopener noreferrer">e-recht24.de</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <a href="impressum.html">Impressum</a> |
+        <a href="datenschutz.html">Datenschutz</a>
+    </footer>
+
+    <button class="nach-oben" id="nachOben" type="button" aria-label="Nach oben">↑</button>
+
+    <script>
+        /* Menü */
+
+        const menue = document.querySelector(".seitenmenue");
+        const hintergrund = document.querySelector(".menue-hintergrund");
+        const knopf = document.querySelector(".menue-button");
+
+        function menueOeffnen() {
+            menue.classList.add("offen");
+            hintergrund.classList.add("offen");
+            knopf.setAttribute("aria-expanded", "true");
+            menue.querySelector("a").focus();
+        }
+
+        function menueSchliessen() {
+            menue.classList.remove("offen");
+            hintergrund.classList.remove("offen");
+            knopf.setAttribute("aria-expanded", "false");
+            knopf.focus();
+        }
+
+        knopf.addEventListener("click", menueOeffnen);
+        hintergrund.addEventListener("click", menueSchliessen);
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && menue.classList.contains("offen")) {
+                menueSchliessen();
+            }
+        });
+
+        /* Nach-oben-Knopf */
+
+        const nachOben = document.getElementById("nachOben");
+
+        window.addEventListener("scroll", () => {
+            nachOben.classList.toggle("sichtbar", window.scrollY > 300);
+        });
+
+        nachOben.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        /* Service Worker */
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .catch(error => console.error("Service Worker Fehler:", error));
+            });
+        }
+    </script>
 
 </body>
-
 </html>

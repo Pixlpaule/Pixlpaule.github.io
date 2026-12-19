@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -209,6 +208,11 @@
             margin-top: 20px;
         }
 
+        #installButton:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
         #anleitung {
             display: none;
             margin-top: 25px;
@@ -315,6 +319,9 @@ html {
     scroll-behavior: smooth;
 }
     </style>
+
+    <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body>
@@ -377,17 +384,22 @@ html {
                 bequem über dein eigenes App-Symbol.
             </p>
 
-            <button id="installButton">
-                Pixlpaule-App
+            <button id="installButton" type="button">
+                App installieren
             </button>
 
             <div id="anleitung">
                 <p>
-                    <strong>Pixlpaule zum Startbildschirm hinzufügen:</strong>
+                    <strong>So installierst du die App:</strong>
                 </p>
                 <p>
-                    Öffne das Menü deines Browsers und wähle
-                    „Zum Startbildschirm hinzufügen“.
+                    <strong>Android (Chrome):</strong> Öffne das Menü
+                    (drei Punkte oben rechts) und wähle „App installieren“
+                    oder „Zum Startbildschirm hinzufügen“.
+                </p>
+                <p>
+                    <strong>iPhone (Safari):</strong> Tippe auf das
+                    Teilen-Symbol und wähle „Zum Home-Bildschirm“.
                 </p>
             </div>
 
@@ -414,6 +426,11 @@ html {
             event.preventDefault();
             deferredPrompt = event;
         });
+
+        if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
+            installButton.textContent = "Du nutzt die App bereits";
+            installButton.disabled = true;
+        }
 
         installButton.addEventListener("click", async () => {
 

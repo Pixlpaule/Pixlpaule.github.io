@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -228,6 +227,11 @@
             display: flex;
         }
 
+        .lightbox:fullscreen {
+            width: 100vw;
+            height: 100vh;
+        }
+
         .lightbox img {
             display: block;
             width: 100%;
@@ -250,17 +254,6 @@
             line-height: 1;
             cursor: pointer;
             z-index: 1;
-        }
-
-        .nach-oben {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 14px;
-            background-color: #d6c7a1;
-            color: #000;
-            text-decoration: none;
-            font-size: 18px;
-            border-radius: 4px;
         }
 
         /* Footer */
@@ -335,6 +328,12 @@
                 font-size: 17px;
                 line-height: 1.5;
             }
+        }
+
+        .nach-oben:focus-visible,
+        .lightbox-zu:focus-visible {
+            outline: 2px solid #d6c7a1;
+            outline-offset: 2px;
         }
 
         .nach-oben {
@@ -435,7 +434,7 @@
             <p>Hubschrauber in Schwarzweiß</p>
 
             <img src="bilder/pixlpaule_DSC_0042_web.jpg" width="700" alt="Torf-Erntemaschine" loading="lazy" decoding="async">
-            <p>Torf-Erntemaschiene</p>
+            <p>Torf-Erntemaschine</p>
 
             <img src="bilder/pixlpaule_DSC_1434_web.jpg" width="700" alt="Erntezeit" loading="lazy" decoding="async">
             <p>Erntezeit</p>
@@ -445,8 +444,6 @@
 
             <img src="bilder/fahrrad_schwarzweiss_web.webp" width="700" alt="Fahrrad unterwegs" loading="lazy" decoding="async">
             <p>Unterwegs</p>
-
-            <a class="nach-oben" href="#top">↑ Nach oben</a>
 
         </div>
 
@@ -574,6 +571,7 @@
         });
 
         box.addEventListener("click", bildSchliessen);
+        boxZu.addEventListener("click", bildSchliessen);
 
         document.addEventListener("keydown", event => {
             if (box.classList.contains("offen")) {
