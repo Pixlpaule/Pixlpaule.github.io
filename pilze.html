@@ -203,17 +203,89 @@
             height: auto;
             margin: 26px 0 8px;
             border-radius: 4px;
+            cursor: zoom-in;
         }
 
+        .inhalt img:focus-visible {
+            outline: 2px solid #d6c7a1;
+            outline-offset: 4px;
+        }
+
+        /* Vollbildansicht */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: #000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+
+        .lightbox.offen {
+            display: flex;
+        }
+
+        .lightbox:fullscreen {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .lightbox img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            margin: 0;
+            border-radius: 0;
+            cursor: zoom-out;
+        }
+
+        .lightbox-zu {
+            position: absolute;
+            top: max(12px, env(safe-area-inset-top));
+            right: max(12px, env(safe-area-inset-right));
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        /* Nach oben */
+
         .nach-oben {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 14px;
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
             background-color: #d6c7a1;
-            color: #000;
-            text-decoration: none;
-            font-size: 18px;
-            border-radius: 4px;
+            color: #1E281E;
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+            z-index: 900;
+            display: none;
+        }
+
+        .nach-oben.sichtbar {
+            display: block;
+        }
+
+        .nach-oben:hover {
+            background-color: #eee2c3;
         }
 
         /* Footer */
@@ -228,6 +300,10 @@
             text-decoration: none;
             margin: 0 8px;
             text-shadow: 2px 2px 4px black;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -289,35 +365,6 @@
                 line-height: 1.5;
             }
         }
-        .nach-oben {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    width: 48px;
-    height: 48px;
-    border: none;
-    border-radius: 50%;
-    background-color: #d6c7a1;
-    color: #1E281E;
-    font-size: 26px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
-    z-index: 900;
-    display: none;
-}
-
-.nach-oben.sichtbar {
-    display: block;
-}
-
-.nach-oben:hover {
-    background-color: #eee2c3;
-}
-
-html {
-    scroll-behavior: smooth;
-}
     </style>
 
     <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
@@ -369,8 +416,6 @@ html {
 
     </nav>
 
-    <div class="menue-hintergrund"></div>
-
     <main id="inhalt">
 
         <div class="inhalt">
@@ -421,8 +466,6 @@ html {
             <img src="bilder/pilz_wald_web.webp" width="700" alt="Pilze unter dem Blätterdach" loading="lazy" decoding="async">
             <p>Unter dem Blätterdach</p>
 
-            <a class="nach-oben" href="#top">↑ Nach oben</a>
-
         </div>
 
     </main>
@@ -432,7 +475,22 @@ html {
         <a href="datenschutz.html">Datenschutz</a>
     </footer>
 
+    <!-- Nach oben Button -->
+
+    <button class="nach-oben" id="nachOben" type="button" aria-label="Nach oben">
+        ↑
+    </button>
+
+    <!-- Vollbildansicht -->
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Großansicht">
+        <button class="lightbox-zu" type="button" aria-label="Schließen">&times;</button>
+        <img alt="">
+    </div>
+
     <script>
+        /* Menü */
+
         const menue = document.querySelector(".seitenmenue");
         const hintergrund = document.querySelector(".menue-hintergrund");
         const knopf = document.querySelector(".menue-button");
@@ -461,11 +519,136 @@ html {
 
         hintergrund.addEventListener("click", menueSchliessen);
 
+        /* Vollbildansicht */
+
+        const box = document.querySelector(".lightbox");
+        const boxBild = box.querySelector("img");
+        const boxZu = box.querySelector(".lightbox-zu");
+        let zuletzt = null;
+
+        function vollbildAktiv() {
+            return document.fullscreenElement || document.webkitFullscreenElement;
+        }
+
+        function vollbildAn() {
+            const anfrage = box.requestFullscreen || box.webkitRequestFullscreen;
+
+            if (!anfrage) return;
+
+            try {
+                const ergebnis = anfrage.call(box);
+
+                if (ergebnis && ergebnis.catch) {
+                    ergebnis.catch(() => {});
+                }
+            } catch (fehler) {}
+        }
+
+        function vollbildAus() {
+            if (!vollbildAktiv()) return;
+
+            const ende = document.exitFullscreen || document.webkitExitFullscreen;
+
+            if (!ende) return;
+
+            try {
+                const ergebnis = ende.call(document);
+
+                if (ergebnis && ergebnis.catch) {
+                    ergebnis.catch(() => {});
+                }
+            } catch (fehler) {}
+        }
+
+        function bildOeffnen(bild) {
+            zuletzt = bild;
+            boxBild.src = bild.currentSrc || bild.src;
+            boxBild.alt = bild.alt;
+
+            box.classList.add("offen");
+            document.body.style.overflow = "hidden";
+
+            vollbildAn();
+            boxZu.focus();
+        }
+
+        function bildSchliessen() {
+            if (!box.classList.contains("offen")) return;
+
+            box.classList.remove("offen");
+            boxBild.removeAttribute("src");
+            document.body.style.overflow = "";
+
+            vollbildAus();
+
+            if (zuletzt) {
+                zuletzt.focus();
+            }
+        }
+
+        function vollbildGeaendert() {
+            if (!vollbildAktiv() && box.classList.contains("offen")) {
+                bildSchliessen();
+            }
+        }
+
+        document.addEventListener("fullscreenchange", vollbildGeaendert);
+        document.addEventListener("webkitfullscreenchange", vollbildGeaendert);
+
+        document.querySelectorAll(".inhalt img").forEach(bild => {
+            bild.tabIndex = 0;
+            bild.setAttribute("role", "button");
+
+            bild.addEventListener("click", () => {
+                bildOeffnen(bild);
+            });
+
+            bild.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    bildOeffnen(bild);
+                }
+            });
+        });
+
+        box.addEventListener("click", bildSchliessen);
+        boxZu.addEventListener("click", bildSchliessen);
+
+        /* Tastatur */
+
         document.addEventListener("keydown", event => {
+            if (box.classList.contains("offen")) {
+                if (event.key === "Escape") {
+                    bildSchliessen();
+                } else if (event.key === "Tab") {
+                    event.preventDefault();
+                    boxZu.focus();
+                }
+
+                return;
+            }
+
             if (event.key === "Escape" && menue.classList.contains("offen")) {
                 menueSchliessen();
             }
         });
+
+        /* Nach oben */
+
+        const nachOben = document.getElementById("nachOben");
+
+        window.addEventListener("scroll", () => {
+            nachOben.classList.toggle("sichtbar", window.scrollY > 300);
+        });
+
+        nachOben.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+        /* Service Worker */
 
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
@@ -474,28 +657,6 @@ html {
             });
         }
     </script>
-
-    <button class="nach-oben" id="nachOben" aria-label="Nach oben">
-    ↑
-</button>
-<script>
-    const nachOben = document.getElementById("nachOben");
-
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) {
-            nachOben.classList.add("sichtbar");
-        } else {
-            nachOben.classList.remove("sichtbar");
-        }
-    });
-
-    nachOben.addEventListener("click", () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    });
-</script>
 
 </body>
 </html>
