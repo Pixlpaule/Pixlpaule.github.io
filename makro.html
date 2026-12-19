@@ -289,6 +289,35 @@
                 line-height: 1.5;
             }
         }
+        .nach-oben {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: #d6c7a1;
+    color: #1E281E;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    z-index: 900;
+    display: none;
+}
+
+.nach-oben.sichtbar {
+    display: block;
+}
+
+.nach-oben:hover {
+    background-color: #eee2c3;
+}
+
+html {
+    scroll-behavior: smooth;
+}
     </style>
 
     <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
@@ -415,6 +444,28 @@
             });
         }
     </script>
+
+    <button class="nach-oben" id="nachOben" aria-label="Nach oben">
+    ↑
+</button>
+<script>
+    const nachOben = document.getElementById("nachOben");
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+            nachOben.classList.add("sichtbar");
+        } else {
+            nachOben.classList.remove("sichtbar");
+        }
+    });
+
+    nachOben.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+</script>
 
 </body>
 </html>
