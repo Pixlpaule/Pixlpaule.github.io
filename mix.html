@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -221,6 +222,8 @@
             align-items: center;
             justify-content: center;
             cursor: zoom-out;
+            overflow: hidden;
+            touch-action: none;
         }
 
         .lightbox.offen {
@@ -238,6 +241,12 @@
             height: 100%;
             object-fit: contain;
             object-position: center;
+            margin: 0;
+            border-radius: 0;
+            cursor: grab;
+            touch-action: none;
+            transform-origin: center center;
+            will-change: transform;
         }
 
         .lightbox-zu {
@@ -455,6 +464,7 @@
     </footer>
 
     <!-- Vollbildansicht -->
+
     <div class="lightbox" role="dialog" aria-modal="true" aria-label="Großansicht">
         <button class="lightbox-zu" type="button" aria-label="Schließen">&times;</button>
         <img alt="">
@@ -465,6 +475,8 @@
     </button>
 
     <script>
+        /* Menü */
+
         const menue = document.querySelector(".seitenmenue");
         const hintergrund = document.querySelector(".menue-hintergrund");
         const knopf = document.querySelector(".menue-button");
@@ -500,6 +512,99 @@
         const boxZu = box.querySelector(".lightbox-zu");
         let zuletzt = null;
 
+        /* Zoomen und Verschieben */
+
+        let zoomStart = 0;
+        let zoomStartFaktor = 1;
+        let zoomFaktor = 1;
+
+        let startX = 0;
+        let startY = 0;
+        let startPanX = 0;
+        let startPanY = 0;
+
+        let panX = 0;
+        let panY = 0;
+
+        function fingerAbstand(finger) {
+            const x = finger[0].clientX - finger[1].clientX;
+            const y = finger[0].clientY - finger[1].clientY;
+            return Math.hypot(x, y);
+        }
+
+        function bildAktualisieren() {
+            boxBild.style.transform =
+                `translate(${panX}px, ${panY}px) scale(${zoomFaktor})`;
+        }
+
+        function zoomZuruecksetzen() {
+            zoomFaktor = 1;
+            panX = 0;
+            panY = 0;
+            zoomStart = 0;
+            zoomStartFaktor = 1;
+            bildAktualisieren();
+        }
+
+        function verschiebenStarten(finger) {
+            startX = finger.clientX;
+            startY = finger.clientY;
+            startPanX = panX;
+            startPanY = panY;
+        }
+
+        boxBild.addEventListener("touchstart", event => {
+            if (event.touches.length === 2) {
+                zoomStart = fingerAbstand(event.touches);
+                zoomStartFaktor = zoomFaktor;
+            } else if (event.touches.length === 1 && zoomFaktor > 1) {
+                verschiebenStarten(event.touches[0]);
+            }
+        }, { passive: true });
+
+        boxBild.addEventListener("touchmove", event => {
+            if (event.touches.length === 2) {
+                event.preventDefault();
+
+                const abstand = fingerAbstand(event.touches);
+
+                if (zoomStart > 0) {
+                    zoomFaktor = Math.max(
+                        1,
+                        Math.min(5, zoomStartFaktor * abstand / zoomStart)
+                    );
+
+                    if (zoomFaktor === 1) {
+                        panX = 0;
+                        panY = 0;
+                    }
+
+                    bildAktualisieren();
+                }
+            } else if (event.touches.length === 1 && zoomFaktor > 1) {
+                event.preventDefault();
+
+                panX = startPanX + event.touches[0].clientX - startX;
+                panY = startPanY + event.touches[0].clientY - startY;
+
+                const maxX = window.innerWidth * (zoomFaktor - 1) / 2;
+                const maxY = window.innerHeight * (zoomFaktor - 1) / 2;
+
+                panX = Math.max(-maxX, Math.min(maxX, panX));
+                panY = Math.max(-maxY, Math.min(maxY, panY));
+
+                bildAktualisieren();
+            }
+        }, { passive: false });
+
+        boxBild.addEventListener("touchend", event => {
+            zoomStart = 0;
+
+            if (event.touches.length === 1 && zoomFaktor > 1) {
+                verschiebenStarten(event.touches[0]);
+            }
+        });
+
         function vollbildAktiv() {
             return document.fullscreenElement || document.webkitFullscreenElement;
         }
@@ -528,10 +633,14 @@
 
         function bildOeffnen(bild) {
             zuletzt = bild;
+            zoomZuruecksetzen();
+
             boxBild.src = bild.currentSrc || bild.src;
             boxBild.alt = bild.alt;
+
             box.classList.add("offen");
             document.body.style.overflow = "hidden";
+
             vollbildAn();
             boxZu.focus();
         }
@@ -540,8 +649,10 @@
             if (!box.classList.contains("offen")) return;
 
             box.classList.remove("offen");
+            zoomZuruecksetzen();
             boxBild.removeAttribute("src");
             document.body.style.overflow = "";
+
             vollbildAus();
 
             if (zuletzt) zuletzt.focus();
@@ -570,8 +681,15 @@
             });
         });
 
-        box.addEventListener("click", bildSchliessen);
+        box.addEventListener("click", event => {
+            if (event.target === box) {
+                bildSchliessen();
+            }
+        });
+
         boxZu.addEventListener("click", bildSchliessen);
+
+        /* Tastatur */
 
         document.addEventListener("keydown", event => {
             if (box.classList.contains("offen")) {
@@ -581,6 +699,7 @@
                     event.preventDefault();
                     boxZu.focus();
                 }
+
                 return;
             }
 
