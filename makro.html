@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1E281E">
-    <meta name="description" content="Makrofotografie – kleine Welten ganz groß, fotografiert von Pixlpaule.">
+    <meta name="description" content="Makrofotografie von Pixlpaule: Insekten, Spinnen und kleine Welten ganz groß.">
 
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="bilder/favicon.png">
@@ -96,7 +95,9 @@
         }
 
         .menue-button:focus-visible,
-        .seitenmenue a:focus-visible {
+        .seitenmenue a:focus-visible,
+        .inhalt img:focus-visible,
+        .lightbox-zu:focus-visible {
             outline: 2px solid #d6c7a1;
             outline-offset: 2px;
         }
@@ -195,7 +196,7 @@
             margin: 0 0 14px;
         }
 
-        /* Makrofotos */
+        /* Fotos (anklickbar für die Vollbildansicht) */
 
         .inhalt img {
             display: block;
@@ -203,6 +204,7 @@
             height: auto;
             margin: 26px 0 8px;
             border-radius: 4px;
+            cursor: zoom-in;
         }
 
         .nach-oben {
@@ -214,6 +216,45 @@
             text-decoration: none;
             font-size: 18px;
             border-radius: 4px;
+        }
+
+        /* Vollbildansicht */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: #000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+
+        .lightbox.offen {
+            display: flex;
+        }
+
+        .lightbox img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .lightbox-zu {
+            position: absolute;
+            top: max(12px, env(safe-area-inset-top));
+            right: max(12px, env(safe-area-inset-right));
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 1;
         }
 
         /* Footer */
@@ -289,35 +330,6 @@
                 line-height: 1.5;
             }
         }
-        .nach-oben {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    width: 48px;
-    height: 48px;
-    border: none;
-    border-radius: 50%;
-    background-color: #d6c7a1;
-    color: #1E281E;
-    font-size: 26px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
-    z-index: 900;
-    display: none;
-}
-
-.nach-oben.sichtbar {
-    display: block;
-}
-
-.nach-oben:hover {
-    background-color: #eee2c3;
-}
-
-html {
-    scroll-behavior: smooth;
-}
     </style>
 
     <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
@@ -377,13 +389,13 @@ html {
 
             <p>Kleine Welten ganz groß.</p>
 
-            <img src="bilder/biene_macro_web.webp" width="700" alt="Biene in Nahaufnahme" loading="lazy" decoding="async">
+            <img src="bilder/biene_macro_web.webp" width="700" alt="Biene in der Makroaufnahme" loading="lazy" decoding="async">
             <p>Ganz nah dran.</p>
 
             <img src="bilder/pixlpaule_schmetterling_web.webp" width="700" alt="Aurorafalter" loading="lazy" decoding="async">
             <p>Aurorafalter</p>
 
-            <img src="bilder/pixlpaule_DSC_6118_web.jpg" width="700" alt="Fliege in Nahaufnahme" loading="lazy" decoding="async">
+            <img src="bilder/pixlpaule_DSC_6118_web.jpg" width="700" alt="Fliege" loading="lazy" decoding="async">
             <p>Fliege</p>
 
             <img src="bilder/springspinne_web.webp" width="700" alt="Springspinne zwischen den Blättern" loading="lazy" decoding="async">
@@ -392,10 +404,10 @@ html {
             <img src="bilder/pixlpaule_spinne_web.webp" width="700" alt="Kreuzspinne" loading="lazy" decoding="async">
             <p>Kreuzspinne</p>
 
-            <img src="bilder/DSC_3707_WEB_1920.jpg" width="700" alt="Listpinne auf der Lauer" loading="lazy" decoding="async">
-            <p>Listpinne auf der Lauer</p>
+            <img src="bilder/DSC_3707_WEB_1920.jpg" width="700" alt="Listspinne auf der Lauer" loading="lazy" decoding="async">
+            <p>Listspinne auf der Lauer</p>
 
-            <img src="bilder/DSC_1316_WEB_1920.jpg" width="700" alt="Käfer in Nahaufnahme" loading="lazy" decoding="async">
+            <img src="bilder/DSC_1316_WEB_1920.jpg" width="700" alt="Käfer" loading="lazy" decoding="async">
             <p>Käfer</p>
 
             <a class="nach-oben" href="#top">↑ Nach oben</a>
@@ -409,7 +421,15 @@ html {
         <a href="datenschutz.html">Datenschutz</a>
     </footer>
 
+    <!-- Vollbildansicht -->
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Großansicht">
+        <button class="lightbox-zu" type="button" aria-label="Schließen">&times;</button>
+        <img alt="">
+    </div>
+
     <script>
+        /* Menü */
+
         const menue = document.querySelector(".seitenmenue");
         const hintergrund = document.querySelector(".menue-hintergrund");
         const knopf = document.querySelector(".menue-button");
@@ -431,11 +451,62 @@ html {
         knopf.addEventListener("click", menueOeffnen);
         hintergrund.addEventListener("click", menueSchliessen);
 
+        /* Vollbildansicht */
+
+        const box = document.querySelector(".lightbox");
+        const boxBild = box.querySelector("img");
+        const boxZu = box.querySelector(".lightbox-zu");
+        let zuletzt = null;
+
+        function bildOeffnen(bild) {
+            zuletzt = bild;
+            boxBild.src = bild.currentSrc || bild.src;
+            boxBild.alt = bild.alt;
+            box.classList.add("offen");
+            document.body.style.overflow = "hidden";
+            boxZu.focus();
+        }
+
+        function bildSchliessen() {
+            box.classList.remove("offen");
+            boxBild.removeAttribute("src");
+            document.body.style.overflow = "";
+            if (zuletzt) zuletzt.focus();
+        }
+
+        document.querySelectorAll(".inhalt img").forEach(bild => {
+            bild.tabIndex = 0;
+            bild.setAttribute("role", "button");
+            bild.addEventListener("click", () => bildOeffnen(bild));
+            bild.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    bildOeffnen(bild);
+                }
+            });
+        });
+
+        box.addEventListener("click", bildSchliessen);
+
+        /* Tastatur */
+
         document.addEventListener("keydown", event => {
+            if (box.classList.contains("offen")) {
+                if (event.key === "Escape") {
+                    bildSchliessen();
+                } else if (event.key === "Tab") {
+                    event.preventDefault();
+                    boxZu.focus();
+                }
+                return;
+            }
+
             if (event.key === "Escape" && menue.classList.contains("offen")) {
                 menueSchliessen();
             }
         });
+
+        /* Service Worker */
 
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
@@ -444,28 +515,6 @@ html {
             });
         }
     </script>
-
-    <button class="nach-oben" id="nachOben" aria-label="Nach oben">
-    ↑
-</button>
-<script>
-    const nachOben = document.getElementById("nachOben");
-
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) {
-            nachOben.classList.add("sichtbar");
-        } else {
-            nachOben.classList.remove("sichtbar");
-        }
-    });
-
-    nachOben.addEventListener("click", () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    });
-</script>
 
 </body>
 </html>
