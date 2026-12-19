@@ -241,6 +241,10 @@
             height: 100%;
             object-fit: contain;
             object-position: center;
+            touch-action: none;
+            transform: scale(1);
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .lightbox-zu {
@@ -571,6 +575,44 @@
         const boxBild = box.querySelector("img");
         const boxZu = box.querySelector(".lightbox-zu");
         let zuletzt = null;
+        /* Vergrößern mit zwei Fingern auf dem Smartphone */
+
+let zoomStart = 0;
+let zoomFaktor = 1;
+
+function fingerAbstand(finger) {
+    const x = finger[0].clientX - finger[1].clientX;
+    const y = finger[0].clientY - finger[1].clientY;
+    return Math.sqrt(x * x + y * y);
+}
+
+boxBild.addEventListener("touchstart", event => {
+    if (event.touches.length === 2) {
+        zoomStart = fingerAbstand(event.touches);
+    }
+}, { passive: true });
+
+boxBild.addEventListener("touchmove", event => {
+    if (event.touches.length === 2) {
+        event.preventDefault();
+
+        const abstand = fingerAbstand(event.touches);
+
+        if (zoomStart > 0) {
+            const faktor = abstand / zoomStart;
+            zoomFaktor = Math.min(5, Math.max(1, zoomFaktor * faktor));
+            boxBild.style.transform = `scale(${zoomFaktor})`;
+        }
+
+        zoomStart = abstand;
+    }
+}, { passive: false });
+
+boxBild.addEventListener("touchend", event => {
+    if (event.touches.length < 2) {
+        zoomStart = 0;
+    }
+});
 
         function vollbildAktiv() {
             return document.fullscreenElement || document.webkitFullscreenElement;
@@ -608,6 +650,8 @@
         function bildSchliessen() {
             if (!box.classList.contains("offen")) return;
             box.classList.remove("offen");
+            zoomFaktor = 1;
+            boxBild.style.transform = "scale(1)";
             boxBild.removeAttribute("src");
             document.body.style.overflow = "";
             vollbildAus();
