@@ -578,7 +578,88 @@
         /* Vergrößern mit zwei Fingern auf dem Smartphone */
 
 let zoomStart = 0;
+let zoomStartFaktor = 1;
 let zoomFaktor = 1;
+
+let startX = 0;
+let startY = 0;
+let startPanX = 0;
+let startPanY = 0;
+
+let panX = 0;
+let panY = 0;
+
+function fingerAbstand(finger) {
+    const x = finger[0].clientX - finger[1].clientX;
+    const y = finger[0].clientY - finger[1].clientY;
+    return Math.sqrt(x * x + y * y);
+}
+
+function bildAktualisieren() {
+    boxBild.style.transform =
+        `translate(${panX}px, ${panY}px) scale(${zoomFaktor})`;
+}
+
+function zoomZuruecksetzen() {
+    zoomFaktor = 1;
+    panX = 0;
+    panY = 0;
+    zoomStart = 0;
+    boxBild.style.transform = "translate(0px, 0px) scale(1)";
+}
+
+boxBild.addEventListener("touchstart", event => {
+    if (event.touches.length === 2) {
+        zoomStart = fingerAbstand(event.touches);
+        zoomStartFaktor = zoomFaktor;
+    } else if (event.touches.length === 1 && zoomFaktor > 1) {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+        startPanX = panX;
+        startPanY = panY;
+    }
+}, { passive: true });
+
+boxBild.addEventListener("touchmove", event => {
+    if (event.touches.length === 2) {
+        event.preventDefault();
+
+        const abstand = fingerAbstand(event.touches);
+
+        if (zoomStart > 0) {
+            zoomFaktor = Math.min(
+                5,
+                Math.max(1, zoomStartFaktor * abstand / zoomStart)
+            );
+
+            if (zoomFaktor === 1) {
+                panX = 0;
+                panY = 0;
+            }
+
+            bildAktualisieren();
+        }
+    } else if (event.touches.length === 1 && zoomFaktor > 1) {
+        event.preventDefault();
+
+        panX = startPanX + event.touches[0].clientX - startX;
+        panY = startPanY + event.touches[0].clientY - startY;
+
+        const maxX = window.innerWidth * (zoomFaktor - 1) / 2;
+        const maxY = window.innerHeight * (zoomFaktor - 1) / 2;
+
+        panX = Math.max(-maxX, Math.min(maxX, panX));
+        panY = Math.max(-maxY, Math.min(maxY, panY));
+
+        bildAktualisieren();
+    }
+}, { passive: false });
+
+boxBild.addEventListener("touchend", event => {
+    if (event.touches.length < 2) {
+        zoomStart = 0;
+    }
+});
 
 function fingerAbstand(finger) {
     const x = finger[0].clientX - finger[1].clientX;
@@ -650,8 +731,7 @@ boxBild.addEventListener("touchend", event => {
         function bildSchliessen() {
             if (!box.classList.contains("offen")) return;
             box.classList.remove("offen");
-            zoomFaktor = 1;
-            boxBild.style.transform = "scale(1)";
+            zoomZuruecksetzen();
             boxBild.removeAttribute("src");
             document.body.style.overflow = "";
             vollbildAus();
@@ -679,7 +759,13 @@ boxBild.addEventListener("touchend", event => {
             });
         });
 
-        box.addEventListener("click", bildSchliessen);
+        box.addEventListener("click", event => {
+    if (event.target === box) {
+        bildSchliessen();
+    }
+});
+
+boxZu.addEventListener("click", bildSchliessen);
 
         document.addEventListener("keydown", event => {
             if (box.classList.contains("offen")) {
