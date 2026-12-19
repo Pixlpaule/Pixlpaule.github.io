@@ -17,6 +17,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             padding: 0 20px;
@@ -25,9 +29,6 @@
             font-family: Arial, sans-serif;
             overflow-x: hidden;
         }
-
-        /* Hintergrundbild: fest hinterlegt über ein eigenes Element.
-           "background-attachment: fixed" ruckelt bzw. fehlt auf dem iPhone. */
 
         body::before {
             content: "";
@@ -40,8 +41,6 @@
             background-size: cover;
             background-position: center;
         }
-
-        /* Für Tastatur-Nutzer: direkt zum Inhalt springen */
 
         .sprunglink {
             position: absolute;
@@ -100,7 +99,9 @@
         }
 
         .menue-button:focus-visible,
-        .seitenmenue a:focus-visible {
+        .seitenmenue a:focus-visible,
+        .nach-oben:focus-visible,
+        .feedback button:focus-visible {
             outline: 2px solid #d6c7a1;
             outline-offset: 2px;
         }
@@ -152,7 +153,8 @@
             border-bottom: 1px solid rgba(214,199,161,0.25);
         }
 
-        .seitenmenue a:hover {
+        .seitenmenue a:hover,
+        .seitenmenue a[aria-current="page"] {
             background-color: rgba(214,199,161,0.15);
         }
 
@@ -179,6 +181,10 @@
             background-color: rgba(30, 40, 30, 0.82);
             padding: 25px;
             border-radius: 8px;
+        }
+
+        main > .inhalt + .inhalt {
+            margin-top: 20px;
         }
 
         /* Diashow mit weichem Übergang */
@@ -240,6 +246,135 @@
             margin: 0 0 14px;
         }
 
+        /* Karten "Neues" und "Feedback" */
+
+        .karte {
+            font-size: 18px;
+            line-height: 1.6;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        .karte h2 {
+            color: rgb(115, 170, 65);
+            font-size: 26px;
+            font-weight: normal;
+            margin: 0 0 14px;
+        }
+
+        .karte p {
+            margin: 0 0 14px;
+        }
+
+        .karte ul {
+            margin: 0 0 14px;
+            padding-left: 22px;
+        }
+
+        .karte li {
+            margin-bottom: 10px;
+        }
+
+        .karte a {
+            color: #d6c7a1;
+        }
+
+        /* Feedback-Formular */
+
+        .feedback label {
+            display: block;
+            margin: 16px 0 6px;
+            text-shadow: none;
+        }
+
+        .feedback input[type="text"],
+        .feedback input[type="email"],
+        .feedback textarea {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 16px;
+            color: #d6c7a1;
+            background-color: #25291c;
+            border: 1px solid rgba(214,199,161,0.45);
+            border-radius: 4px;
+        }
+
+        .feedback textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .feedback ::placeholder {
+            color: rgba(214,199,161,0.55);
+        }
+
+        .feedback .zustimmung {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .feedback .zustimmung input {
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .feedback button {
+            margin-top: 18px;
+            padding: 12px 22px;
+            font-size: 18px;
+            background-color: #d6c7a1;
+            color: #1E281E;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .feedback button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .feedback .hinweis {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .feedback .meldung {
+            min-height: 1.5em;
+            margin-top: 14px;
+        }
+
+        /* Runder Nach-oben-Knopf */
+
+        .nach-oben {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background-color: #d6c7a1;
+            color: #1E281E;
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+            z-index: 900;
+            display: none;
+        }
+
+        .nach-oben.sichtbar {
+            display: block;
+        }
+
+        .nach-oben:hover {
+            background-color: #eee2c3;
+        }
+
         /* Footer */
 
         footer {
@@ -257,6 +392,10 @@
         /* Weniger Bewegung, wenn das Gerät es so eingestellt hat */
 
         @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
             .diashow img {
                 animation: none;
             }
@@ -320,44 +459,25 @@
                 max-height: 360px;
             }
 
-            .willkommen {
+            .willkommen,
+            .karte {
                 font-size: 17px;
+            }
+
+            .willkommen {
                 margin-top: 22px;
             }
 
-            .willkommen h2 {
+            .willkommen h2,
+            .karte h2 {
                 font-size: 23px;
             }
+
+            .nach-oben {
+                right: 15px;
+                bottom: 15px;
+            }
         }
-        .nach-oben {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    width: 48px;
-    height: 48px;
-    border: none;
-    border-radius: 50%;
-    background-color: #d6c7a1;
-    color: #1E281E;
-    font-size: 26px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
-    z-index: 900;
-    display: none;
-}
-
-.nach-oben.sichtbar {
-    display: block;
-}
-
-.nach-oben:hover {
-    background-color: #eee2c3;
-}
-
-html {
-    scroll-behavior: smooth;
-}
     </style>
 
     <script data-goatcounter="https://pixlpaule.goatcounter.com/count"
@@ -395,7 +515,7 @@ html {
                  alt="Pixlpaule Nature Photography">
         </div>
 
-        <a href="index.html">STARTSEITE</a>
+        <a href="index.html" aria-current="page">STARTSEITE</a>
         <a href="galerie.html">GALERIE</a>
         <a href="voegel.html">VÖGEL</a>
         <a href="makro.html">MAKRO</a>
@@ -437,7 +557,7 @@ html {
 
                 <p>Schön, dass du den Weg auf meine Website gefunden hast!</p>
 
-                <p>Die Natur steckt voller kleiner Wunder. Man muss sich nur die Zeit nehmen, genau hinzuschauen. Ob ein Fuchs, ein Vogel oder die winzigen Details der Natur – es sind oft die unscheinbaren Augenblicke.</p>
+                <p>Die Natur steckt voller kleiner Wunder. Man muss sich nur die Zeit nehmen, genau hinzuschauen.</p>
 
                 <p>Die Naturfotografie bedeutet für mich, draußen unterwegs zu sein, zu beobachten und besondere Momente mit der Kamera festzuhalten.</p>
 
@@ -449,6 +569,62 @@ html {
 
         </div>
 
+        <!-- Neues -->
+        <section class="inhalt karte" aria-labelledby="neues-titel">
+
+            <h2 id="neues-titel">Neues bei Pixlpaule</h2>
+
+            <p>Ich arbeite gerade daran, meine Website neu zu gestalten und weiterzuentwickeln. Das ist neu:</p>
+
+            <ul>
+                <li><strong>Neue Navigation:</strong> Die Seitenleiste macht das Stöbern übersichtlicher und einfacher.</li>
+                <li><strong>Als App nutzbar:</strong> Du kannst die Website auf dem Smartphone installieren und wie eine App öffnen, ohne die Adresse einzutippen. Mehr dazu auf der Seite <a href="app.html">APP</a>.</li>
+                <li><strong>Teilweise offline:</strong> Seiten und Bilder, die du schon einmal angesehen hast, lassen sich auch ohne Internetverbindung öffnen.</li>
+                <li><strong>Bildvergrößerung:</strong> In der Galerie und bei Makro lassen sich die Fotos jetzt bildschirmfüllend ansehen. Weitere Seiten folgen.</li>
+            </ul>
+
+        </section>
+
+        <!-- Feedback -->
+        <section class="inhalt karte feedback" aria-labelledby="feedback-titel">
+
+            <h2 id="feedback-titel">Deine Meinung ist gefragt</h2>
+
+            <p>Was gefällt dir an der neuen Website? Was könnte ich verbessern? Welche Wünsche oder Ideen hast du? Über deine Rückmeldung freue ich mich sehr.</p>
+
+            <p class="hinweis">Deine Nachricht wird nicht öffentlich angezeigt. Nur ich kann sie lesen.</p>
+
+            <form id="feedback-form" action="https://api.web3forms.com/submit" method="POST">
+
+                <input type="hidden" name="access_key" value="6505b401-2af3-459b-a1a3-45deb359dbe6">
+                <input type="hidden" name="subject" value="Neue Rückmeldung von der Pixlpaule-Website">
+                <input type="hidden" name="from_name" value="Pixlpaule Website">
+
+                <!-- Unsichtbare Spam-Falle: bitte nicht entfernen -->
+                <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+
+                <label for="fb-name">Dein Name (freiwillig)</label>
+                <input id="fb-name" type="text" name="name" autocomplete="name" placeholder="Name oder Spitzname">
+
+                <label for="fb-email">Deine E-Mail (freiwillig, nur wenn du eine Antwort möchtest)</label>
+                <input id="fb-email" type="email" name="email" autocomplete="email" placeholder="name@beispiel.de">
+
+                <label for="fb-nachricht">Deine Nachricht</label>
+                <textarea id="fb-nachricht" name="message" required placeholder="Schreib mir deine Meinung oder deinen Vorschlag …"></textarea>
+
+                <label class="zustimmung">
+                    <input type="checkbox" name="datenschutz" value="ja" required>
+                    <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Nachricht übermittelt werden.</span>
+                </label>
+
+                <button type="submit">Nachricht senden</button>
+
+                <p class="meldung" id="fb-meldung" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
     </main>
 
     <footer>
@@ -456,7 +632,11 @@ html {
         <a href="datenschutz.html">Datenschutz</a>
     </footer>
 
+    <button class="nach-oben" id="nachOben" type="button" aria-label="Nach oben">↑</button>
+
     <script>
+        /* Menü */
+
         const menue = document.querySelector(".seitenmenue");
         const hintergrund = document.querySelector(".menue-hintergrund");
         const knopf = document.querySelector(".menue-button");
@@ -484,6 +664,58 @@ html {
             }
         });
 
+        /* Feedback-Formular */
+
+        const formular = document.getElementById("feedback-form");
+        const meldung = document.getElementById("fb-meldung");
+
+        formular.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            if (formular.elements["access_key"].value.startsWith("DEIN_")) {
+                meldung.textContent = "Das Formular ist noch nicht eingerichtet (Zugangsschlüssel fehlt).";
+                return;
+            }
+
+            const senden = formular.querySelector("button[type='submit']");
+            senden.disabled = true;
+            meldung.textContent = "Wird gesendet …";
+
+            try {
+                const antwort = await fetch(formular.action, {
+                    method: "POST",
+                    headers: { "Accept": "application/json" },
+                    body: new FormData(formular)
+                });
+                const daten = await antwort.json();
+
+                if (!daten.success) {
+                    throw new Error(daten.message || "Senden fehlgeschlagen");
+                }
+
+                formular.reset();
+                meldung.textContent = "Danke für deine Nachricht! Ich freue mich über jede Rückmeldung.";
+            } catch (fehler) {
+                meldung.textContent = "Das hat leider nicht geklappt. Bitte versuche es später noch einmal oder schreib mir über die Seite Kontakt.";
+            } finally {
+                senden.disabled = false;
+            }
+        });
+
+        /* Nach-oben-Knopf */
+
+        const nachOben = document.getElementById("nachOben");
+
+        window.addEventListener("scroll", () => {
+            nachOben.classList.toggle("sichtbar", window.scrollY > 300);
+        });
+
+        nachOben.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        /* Service Worker */
+
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
                 navigator.serviceWorker.register("./service-worker.js")
@@ -491,29 +723,6 @@ html {
             });
         }
     </script>
-
-<button class="nach-oben" id="nachOben" aria-label="Nach oben">
-    ↑
-</button>
-
-<script>
-    const nachOben = document.getElementById("nachOben");
-
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) {
-            nachOben.classList.add("sichtbar");
-        } else {
-            nachOben.classList.remove("sichtbar");
-        }
-    });
-
-    nachOben.addEventListener("click", () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    });
-</script>
 
 </body>
 </html>
